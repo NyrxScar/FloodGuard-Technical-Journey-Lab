@@ -27,7 +27,8 @@ Situações possíveis:
 - **Problema:** o README afirma que a chamada `.cuda()` foi substituída por `.cpu()`. Na verdade a linha 146 tem `.cpu()` e a **linha 136 ainda tem `.cuda()`**.
 - **Verificação:** a inferência em uma máquina **sem CUDA** (torch 2.15.0+cpu) terminou sem erro. Isso mostra que o ramo da linha 136 (`hidden_state is None`) não é executado por `test.py`.
 - **Ação:** registrado na nota de revisão. **O código não foi alterado**, para preservar a entrega e porque a correção não muda nenhum resultado. Fica como exercício guiado nos materiais educacionais.
-- **Situação:** Documentado.
+- **Atualização (2026-12, etapa 2):** o treino exige o ramo da linha 136, e a linha 146 (`.cpu()`) quebraria em GPU. Os dois passaram a usar o dispositivo da entrada (`device=inputs.device`). O mesmo foi feito em `decoder.py:132` e no estado do otimizador em `main.py`, e o `--device` ganhou o padrão `auto`. As alterações estão marcadas com `[2026-12]`. **Regressão:** a inferência com os pesos dos autores deu métricas idênticas (R² 0,9890, RMSE 0,0156, CSI 0,9512). Detalhes em [experimentos da Fase 7](../fases/07-nowcasting-u-rnn/experimentos/README.md#portabilidade-cpugpu-corrigida-no-código-entregue-marcada-com-2026-12).
+- **Situação:** Corrigido.
 
 ## R3. Passos temporais do UrbanFlood24 Lite
 
@@ -42,12 +43,14 @@ Situações possíveis:
 - **Problema:** `IoTSimulator.gerar_telemetria_ciclo` atribui `network_status` de forma **determinística por cenário**. No cenário `DEGRADACAO_LORA`, alterna entre `debouncing` e `fallback_active` por `(ciclo + índice) % 2`. Não há medição de enlace, temporizador de *debounce* nem troca de rota.
 - **Verificação:** teste `test_estado_de_rede_e_rotulo_deterministico_nao_failover`.
 - **Ação:** nota de revisão no README entregue; o [README da entrega final](../entrega-final/README.md) classifica o failover como **planejado**.
-- **Situação:** Corrigido.
+- **Atualização (2026-12, etapa 2):** foram criados o desenho da máquina de estados ([comunicacao-failover.md](comunicacao-failover.md)) e um **protótipo didático em software** ([`failover_comunicacao.py`](../materiais-educacionais/exemplos/failover_comunicacao.py), com 8 testes): debounce, histerese, fila, deduplicação e CRC-32. Ele **não** está integrado à PoC nem ao MVP e não foi testado com rádios. O failover continua **não implementado** no sistema.
+- **Situação:** Corrigido (classificação); implementação real pendente.
 
 ## R5. Regras do motor de risco da PoC e demonstração
 
 - **Problema 1:** com os dados determinísticos da demonstração, nenhuma estação tem HAND acima de 10 m. Assim, a demonstração nunca mostra o diferencial anunciado ("mesmo nível, terreno diferente, classe diferente").
   - **Ação:** o diferencial foi **comprovado por teste** (`test_mesmo_nivel_terreno_diferente_classes_diferentes`).
+  - **Atualização (2026-12, etapa 2):** [`entrega-final/demonstracoes/diferencial_hand.py`](../entrega-final/demonstracoes/diferencial_hand.py) mostra o diferencial com o motor **original** da PoC e a amostra real: com 1,9 m, as classes ALTA/MÉDIA dão ALERTA e BAIXA/MUITO_BAIXA dão ATENÇÃO; com 2,6 m, tudo é CRÍTICO. Foram acrescentados 2 testes (`test_demonstracao_diferencial.py`).
 - **Problema 2:** o limiar CRÍTICO (≥ 2,5 m) ignora o HAND. Além disso, o `water_level_m` é uma leitura de régua relativa ao zero local de cada estação, e por isso não é comparável entre estações sem cota de referência.
   - **Ação:** registrado como limitação e como desafio educacional.
 - **Problema 3:** a contingência (sem HAND) é **mais conservadora** que a regra com HAND em terreno alto. Por exemplo, 2,2 m resulta em CRÍTICO sem HAND e em ATENÇÃO com HAND de terraço. É uma escolha coerente (errar para o lado da cautela), agora documentada por teste.
@@ -59,7 +62,7 @@ Situações possíveis:
   - unitários: validador, compactador, simulador, KDTree, regras e contingência;
   - integração ponta a ponta: execução real dos dois scripts numa cópia temporária.
   - A fixture é uma **amostra real** da matriz HAND.
-- **Situação:** Corrigido (61/61 aprovados).
+- **Situação:** Corrigido (61/61 aprovados; 63/63 depois da etapa 2026-12, com os 2 testes da demonstração).
 
 ## R7. Referências a arquivos inexistentes (PoC)
 
@@ -93,6 +96,26 @@ Situações possíveis:
   - resultado original preservado;
   - problema e correção documentados no README da Fase 6 e no tutorial HAND, como "erro comum".
 - **Situação:** Documentado.
+- **Atualização (2026-12, etapa 2) — retificação.** O HAND foi reprocessado com o
+  NoData corrigido ([experimento](../fases/06-suscetibilidade-hand/experimentos/README.md)),
+  e o pipeline foi conferido (com o DEM original, ele reproduz o `hand.tif` pixel a
+  pixel). Os números acima precisam de duas correções:
+  - os 26.664 pixels de HAND ≈ 0 estão **todos fora** do polígono da bacia. A
+    célula 29 recorta o raster pelo polígono, então eles **não aparecem** no mapa
+    final;
+  - "11,6 % → 10,6 %" compara a grade inteira, **sem recorte**. Dentro da bacia, a
+    classe ALTA vai de **10,63 % (entregue) para 10,61 % (corrigido)**. Mudam de
+    classe 1.723 pixels (0,086 %), na borda. Os 3.710 pixels com HAND > 1.000 m são
+    o efeito real dentro da bacia.
+
+  As manchas ALTA a nordeste e a leste **persistem** após a correção, portanto
+  **não** são efeito do artefato. A frase "no mapa final, o artefato aparece como
+  manchas..." estava errada. A diferença de 1.147 pontos ALTA na PoC continua
+  compatível com o artefato, porque o `export_hand_json.py` amostra a grade
+  **sem recorte**. A correção está aplicada de forma consistente na PoC
+  (`calculoHandInteiro.py`) e no MVP (notebook, célula 18). Só o notebook da
+  Fase 6 tem o defeito, e ele foi preservado como entregue.
+  **Situação:** Corrigido (reprocessado e quantificado; original preservado).
 
 ## R10. Notebooks sem evidência de execução
 
@@ -114,6 +137,7 @@ Situações possíveis:
   - o mapa NDVI não aparece no PDF, apenas o histograma;
   - "valores próximos de −1 indicam água" é uma simplificação, porque a água costuma ficar levemente negativa.
 - **Ação:** explicação correta no README da fase e exercício específico. O PDF original não foi alterado.
+- **Atualização (2026-12, etapa 2):** o README da fase ganhou a tabela "Impacto da leitura densidade = milhares de pixels", que separa as conclusões afetadas (contagens, proporções) das que se mantêm (forma da distribuição, posição dos picos).
 - **Situação:** Documentado.
 
 ## R13. Período da bolsa × datas das atividades
@@ -126,3 +150,51 @@ Situações possíveis:
 
 - **Problema:** o código tenta primeiro o ANADEM e depois usa o Copernicus GLO-30 como alternativa. O arquivo de origem não está no acervo, e o README da PoC afirma "Copernicus GLO-30" sem evidência de qual ramo foi executado.
 - **Situação:** Pendente.
+
+---
+
+## Achados da etapa de aprimoramento (2026-12, segunda rodada)
+
+## R15. Treino original do U-RNN não aprende (cabeça `cls` sem gradiente)
+- **Onde:** `U-RNN/code/main.py` (`accumulate_predictions`), `ED.forward` e `correction_depth`.
+- **Problema:** `ED.forward` descarta o canal `cls`. O "cls" usado na perda é o `reg` limiarizado (não diferenciável), e a máscara rígida zera a saída. A perda fica constante (1,137433722615242) a partir da época 3.
+- **Verificação:** o run `02-reduzido-20ep`, no modo original, ficou constante da época 3 à 13 ([history.csv](../fases/07-nowcasting-u-rnn/experimentos/resultados/02-reduzido-20ep/history.csv)).
+- **Ação:** o modo `duas-cabecas` do harness treina `reg` e `cls`, sem alterar o código entregue. Não se sabe se os autores treinaram com outra versão.
+- **Situação:** Documentado (contornado no harness).
+
+## R16. Duplicata treino/teste no UrbanFlood24 Lite
+- **Problema:** em `location1`, o `flood.npy` do teste `r100y_p0.5_d3h` é idêntico (SHA-256) ao do treino `r100y_p0.6_d3h`, embora as séries de chuva sejam diferentes.
+- **Ação:** registrado em [experimentos](../fases/07-nowcasting-u-rnn/experimentos/README.md#linhas-de-base-e-duplicata-no-dataset) e em [dados-e-licencas](dados-e-licencas.md). As métricas foram recalculadas sem o evento. Não foi reportado aos autores (decisão da responsável).
+- **Situação:** Documentado.
+
+## R17. Seleção de modelo e avaliação no teste (upstream U-RNN)
+- **Problema:** o `main.py` avalia no **teste** a cada 50 épocas e escolhe o "melhor" modelo pela perda de treino da última amostra. Não existe conjunto de validação.
+- **Ação:** o harness separa 2 eventos para validação e só usa o teste com `--final-test`.
+- **Situação:** Corrigido (no harness).
+
+## R18. Detalhes do upstream U-RNN
+- O `GitPython` é importado no topo de `exp_record.py`, mas não está declarado nos requirements. Corrigido com um import preguiçoso (`[2026-12]`).
+- O `WarmUpCosineAnneal` usa lr = 0 na época 1, que, portanto, não altera os pesos. Documentado.
+- A docstring da perda descreve um currículo (peso 10× para `cls` antes da época 500) que o código não aplica. Documentado.
+- **Situação:** Corrigido / Documentado.
+
+## R19. Linha de base ausente nas métricas do U-RNN
+- **Problema:** o R² de 0,989 era apresentado sem comparação. O "evento análogo" (copiar o evento de treino com a chuva mais parecida) atinge 0,9897.
+- **Ação:** [`baseline_analogo.py`](../fases/07-nowcasting-u-rnn/experimentos/baseline_analogo.py) e a tabela nos experimentos.
+- **Situação:** Corrigido (por documentação nova).
+
+## R20. Verificador de links contava 403/405/429 como OK
+- **Onde:** `scripts/verificar_portfolio.py`.
+- **Problema:** respostas de bloqueio ou de login eram contadas como links válidos.
+- **Ação:** `_testar_url` passou a fazer HEAD e, quando recusado, GET, separando as categorias ok, redirecionado, exige_login, bloqueado_para_robos, nao_encontrado, erro_http e falha_de_rede. Relatório em [relatorio-de-links.md](relatorio-de-links.md).
+- **Situação:** Corrigido.
+
+## R21. DOI incorreto citado na PoC
+- **Problema:** o README da PoC cita 10.1029/2011WR011275 para o artigo do HAND. O DOI correto é 10.1016/j.jhydrol.2011.03.051.
+- **Ação:** nota no bloco de revisão da PoC (texto original preservado) e correção em [referencias.md](referencias.md).
+- **Situação:** Corrigido (por nota).
+
+## R22. Pesos do motor de risco do MVP sem fundamentação
+- **Problema:** os pesos 0,45/0,30/0,20/0,05 não têm calibração documentada. A soma compensatória gera `atencao` só por suscetibilidade (HAND ALTA, sem chuva).
+- **Ação:** análise de sensibilidade (OAT e Monte Carlo) e proposta metodológica em [modelagem-de-risco.md](modelagem-de-risco.md). **Nenhuma metodologia nova foi implementada** no MVP.
+- **Situação:** Documentado (decisão da equipe pendente).
