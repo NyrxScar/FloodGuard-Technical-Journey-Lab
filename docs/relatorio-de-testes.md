@@ -50,7 +50,7 @@ caminhos locais substituídos por marcadores (`<poc-individual>`,
 | Fase 6: mapas interativos | Células 18/20 (Folium) e 25 (Plotly) | — | — | Não executado: só visualização; o HTML entregue foi mantido |
 | Fase 6: notebooks do orientador (POA) | — | — | — | Não executado: material de apoio, fora do escopo da autoria |
 | Fase 7: U-RNN | `python test.py --exp_config configs/lite.yaml --timestamp 20260316_130418_443889 --device cpu` | Saída 0 em 22,5 s; métricas **idênticas** às do README entregue | [reexecucao-inferencia-cpu](../fases/07-nowcasting-u-rnn/evidencias/reexecucao-inferencia-cpu-2026-12-15.txt) | Aprovado |
-| Fase 7: treino | `main.py` (treino) | — | — | Não executado: nem na entrega original o modelo foi treinado (usou os pesos pré-treinados dos autores, conforme o README entregue); treinar em CPU é inviável |
+| Fase 7: treino | `main.py` (treino) | — | — | *Na 1ª rodada:* não executado. **Executado na etapa 2026-12 (seção 8)**: em CPU, com harness próprio |
 | Fase 7: quickstart | `quickstart.ipynb` | — | — | Não executado: duplica a inferência já reexecutada |
 | Fases 2 e 5 | Scripts GEE e notebook NDVI | — | — | Não executado: **arquivos não estão no acervo** |
 | Fases 3, 4 e 8 | Hardware, protótipo | — | — | Não executado: não há artefato executável |
@@ -95,7 +95,7 @@ Comando: `python scripts/verificar_portfolio.py`.
 | Links e âncoras internos (documentos do portfólio) | 0 quebrados |
 | Links quebrados em material preservado | Avisos: docs da equipe do MVP (README raiz ausente, rotas citadas como links) e tutoriais `zh/` do U-RNN upstream, que não vieram no acervo |
 | Privacidade | 0 CPF. 1 caminho pessoal em um doc da equipe do MVP (pendência). E-mails só em metadados públicos de terceiros |
-| Links externos | 64 encontrados; **não testados** (`--externos` exige rede) |
+| Links externos | 64 encontrados; **não testados** (`--externos` exige rede). *Testados na etapa 2026-12: veja [relatorio-de-links.md](relatorio-de-links.md)* |
 
 Registro da execução final: [histórico, seção 7](historico-de-organizacao.md#7-verificação-final).
 
@@ -129,3 +129,27 @@ Para a Fase 6 e a Fase 7, que exigem dados não versionados, veja
   deles foi calibrado com eventos observados.
 - Os resultados dependem de versões de bibliotecas não fixadas no
   `requirements.txt` original da PoC.
+
+## 8. Etapa de aprimoramento (2026-12, segunda rodada)
+
+Os ambientes Python foram criados em venvs temporários. A compatibilidade com a CI foi checada em venvs
+**limpos**, só com as dependências que a CI instala.
+
+| Componente | Teste | Resultado | Situação |
+|---|---|---|---|
+| PoC: suíte completa | `python -m pytest tests` (venv limpo com `requirements-testes.txt`) | **63 passed** em 6,4 s (61 + 2 da demonstração do diferencial HAND) | Aprovado. Na CI, o teste da matriz real é pulado (62 + 1 pulado) |
+| PoC: demonstração | `python entrega-final/demonstracoes/diferencial_hand.py` | 1,9 m: ALTA/MÉDIA dão ALERTA e BAIXA/MUITO_BAIXA dão ATENÇÃO; 2,6 m: tudo CRÍTICO | Aprovado |
+| Exemplos educacionais | `python -m pytest` (venv limpo: numpy + pytest) | **15 passed, 1 skipped** (ConvGRU sem torch) | Aprovado |
+| ConvGRU didático | `pytest test_convgru_didatico.py` com torch 2.15.0+cpu | **3 passed** em 8,9 s | Aprovado |
+| ConvGRU didático: experimento | `python convgru_didatico.py` (2 condições × 5 sementes) | A: a CNN vence em 5/5; B: a ConvGRU vence em RMSE em 5/5, com CSI 0 ([saída](../materiais-educacionais/exemplos/resultados/convgru-didatico-AB-5sementes.txt)) | Executado. A hipótese inicial foi refutada em A, e isso está documentado |
+| Fase 7: portabilidade | `test.py` com `--device` automático (cpu) depois das correções `[2026-12]` | Métricas idênticas (R² 0,9890, RMSE 0,0156, CSI 0,9512), 19 s, pico de RSS de 442 MB | Aprovado (regressão) |
+| Fase 7: treino (modo original) | `treino_urnn.py --modo original`, 20 épocas | Perda constante a partir da época 3; interrompido na 13 por SIGTERM (motivo registrado) | Reprovado: defeito do upstream ([R15](revisao-tecnica.md#r15-treino-original-do-u-rnn-não-aprende-cabeça-cls-sem-gradiente)) |
+| Fase 7: treino reduzido | `treino_urnn.py` (duas-cabeças), 20 épocas | Concluído em 15,7 min; validação na época 20: R² 0,850, RMSE 0,060 m, CSI 0,692 | Aprovado (só validação) |
+| Fase 7: treino completo | `treino_urnn.py`, 200 épocas | Ver [experimentos, § 4](../fases/07-nowcasting-u-rnn/experimentos/README.md#4-treino-completo-run-05) | Ver lá |
+| Fase 7: GPU | — | — | Não executado: não há GPU compatível no equipamento |
+| Fase 7: linhas de base | `baseline_analogo.py` | Análogo: R² 0,9897; tudo seco: −0,0849 (teste) | Aprovado |
+| Fase 6: HAND corrigido | `hand_correcao_nodata.py` (−9999 → NoData, Whitebox) | Dentro do polígono, ALTA passa de 10,63 % para 10,61 %; 0,086 % dos pixels mudam de classe | Aprovado |
+| Motor de risco: sensibilidade | `sensibilidade_motor_risco.py` (588 cenários) | OAT ±20 %: 0,5–8 % mudam de classe; Monte Carlo: 5,8–35 % | Executado (análise, não calibração) |
+| Failover (protótipo) | `test_failover_comunicacao.py` | 8 passed | Aprovado: **lógica simulada**, sem rádio |
+| Links externos | `verificar_portfolio.py --externos` | Ver [relatorio-de-links.md](relatorio-de-links.md) | Executado |
+| CI | `.github/workflows/ci.yml` (+ job `educacional-torch`) | Jobs simulados localmente em venvs limpos | **Não validada no GitHub Actions**: não houve push (exige autorização) |
