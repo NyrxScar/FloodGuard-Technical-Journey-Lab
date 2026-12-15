@@ -26,7 +26,7 @@ exclusivamente a Nyrx** e **nenhum material fornecido é apresentado como autora
 | **04 Setup técnico** | Artigo no modelo SBC (proposta de arquitetura) | — | Enunciado e feedback | Referências bibliográficas |
 | **05 NDVI** | Relatório técnico (São Paulo, set/2024) | Execução do script-base de NDVI (o notebook não está no acervo) | Enunciado, script-base e feedback | Sentinel-2, Google Earth Engine |
 | **06 HAND** | Relatórios "Documentação Técnica" e "Entendimento dos dados"; figuras e mapa de Blumenau | Notebooks `Teste_HAND_MAPA_Nyrx` e `HAND_MAPA_BLUMENAU_Nyrx_RAPIDO` (adaptação para Blumenau, fallbacks, visualizações, comentários por bloco) | **Código-base HAND de Porto Alegre** (Prof. Alex Salazar), enunciado | WhiteboxTools, IBGE, ANA/SNIRH, Copernicus DEM |
-| **07 U-RNN** | README de estudo, relatório de adaptações e guia CPU/Windows; leitura dos resultados | `configs/lite.yaml` (`use_checkpoint`, `num_workers`) e uma linha de `ConvRNN.py` | Enunciado e feedback | **Repositório U-RNN** (Cao et al., MIT), UrbanFlood24 Lite, pesos pré-treinados |
+| **07 U-RNN** | README de estudo, relatório de adaptações e guia CPU/Windows; leitura dos resultados | `configs/lite.yaml` (`use_checkpoint`, `num_workers`) e uma linha de `ConvRNN.py` (a portabilidade completa foi feita depois, no portfólio; ver seção 4) | Enunciado e feedback | **Repositório U-RNN** (Cao et al., MIT), UrbanFlood24 Lite, pesos pré-treinados |
 | **08 LoRa/JSON** | — (artefato específico não está no acervo; ver [README da fase](../fases/08-integracao-lora-json/README.md)) | — | Enunciado | Artigos de referência |
 | **Entrega final: PoC** | **Integralmente individual**: simulador IoT, validador, compactador, motor de risco, pipeline HAND em script, exportação JSON, README e arquitetura-alvo | O pipeline HAND deriva da metodologia do código-base da Fase 6 | Feedback da apresentação | Bibliotecas Python; dados IBGE/ANA/Copernicus |
 
@@ -36,7 +36,7 @@ O MVP FloodGuard é uma iniciativa **posterior à bolsa** e é **trabalho de equ
 
 | Pessoa | Participação |
 |---|---|
-| **Nyrx Oliveira de Aquino Farias** | **Liderança da iniciativa e do projeto**: mobilização da equipe, condução da proposta e da candidatura ao programa de incubação do **Inova SENAI** (chegou à etapa final); concepção "Nelumbo" apresentada à banca |
+| **Nyrx Oliveira de Aquino Farias** | **Idealização e liderança da iniciativa**: mobilização das pessoas, articulação da equipe e condução da proposta ao programa de incubação do **Inova SENAI**, que chegou à etapa final. Concepção "Nelumbo" apresentada à banca. As implementações do MVP são **coletivas** e não são atribuídas a ela individualmente |
 | **Pedro Zanette** | Consolidação do monorepo; pipeline HAND (repositório `PedroZanette/Hand`); classificação em 4 níveis e payload UniMesh simulado (`americas-techguard-final-poc`) |
 | **João Benvenutti** | Origem do padrão de motor de risco explicável, API e frontend (`techguard-sentinela`), reaproveitado sob acordo de equipe |
 | **Pedro Silva** | Membro da equipe da continuidade do projeto |
@@ -44,7 +44,8 @@ O MVP FloodGuard é uma iniciativa **posterior à bolsa** e é **trabalho de equ
 **Fontes e divergências registradas:**
 
 - A distribuição acima de liderança e participação foi **informada pela responsável pelo portfólio (2026-12)**.
-- O documento da equipe [`mvp-floodguard/docs/autoria-licenca.md`](../continuidade-do-projeto/mvp-floodguard/docs/autoria-licenca.md) **não menciona Pedro Silva** e afirma que o repositório da PoC de Nyrx "não tem código". Isso vale apenas para a branch principal daquele repositório; o código está na branch `Min_Poc`, hoje em [`entrega-final/poc-individual/`](../entrega-final/poc-individual/).
+- Quatro documentos da equipe (`autoria-licenca.md`, `resumo-executivo`, `relatorio-geral` e `plano-desenvolvimento-senai`) **não mencionam Pedro Silva**; o plano SENAI descreve a participação de Nyrx só como "participação no acordo de consolidação". As divergências estão na [nota de atualização](../continuidade-do-projeto/mvp-floodguard/docs/NOTA-DE-ATUALIZACAO-2026-12.md).
+- [`mvp-floodguard/docs/autoria-licenca.md`](../continuidade-do-projeto/mvp-floodguard/docs/autoria-licenca.md) afirma que o repositório da PoC de Nyrx "não tem código". Isso vale apenas para a branch principal daquele repositório; o código está na branch `Min_Poc`, hoje em [`entrega-final/poc-individual/`](../entrega-final/poc-individual/).
 - O documento da equipe foi preservado como está. A atualização cabe à equipe.
 - A divisão de commits por pessoa **não pode ser verificada** neste acervo, porque o MVP chegou como cópia sem histórico Git.
 
@@ -61,6 +62,25 @@ apoio de assistente de IA (Claude Code) sob direção da responsável:
 
 Nenhum resultado original foi alterado. As evidências de reexecução são marcadas
 com a data `2026-12-15`.
+
+### Etapa de aprimoramento (2026-12, segunda rodada)
+
+Também com apoio de assistente de IA (Claude Code), sob direção da responsável:
+
+- **Correções no código U-RNN entregue** (portabilidade CPU/GPU e `import git`
+  opcional). São alterações **do portfólio**, não da entrega original; cada
+  linha está marcada com `[2026-12]` no próprio código, e o original segue no
+  histórico Git (commit `a23d1cb`).
+- Harness de treinamento, baselines e experimentos da Fase 7
+  (`fases/07-.../experimentos/`).
+- Reprocessamento do HAND com NoData corrigido (`fases/06-.../experimentos/`).
+- Demonstração do diferencial HAND (`entrega-final/demonstracoes/`) e 2 testes.
+- Protótipo de failover, análise de sensibilidade do motor de risco do MVP e
+  ConvGRU didático (`materiais-educacionais/exemplos/`).
+- Documentos `docs/modelagem-de-risco.md`, `docs/comunicacao-failover.md` e
+  `docs/relatorio-de-links.md`, além do tutorial U-RNN.
+
+A análise de sensibilidade **lê** o código do MVP, que é coletivo, mas não o modifica.
 
 ## 5. Agradecimentos
 

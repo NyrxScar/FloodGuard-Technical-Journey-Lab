@@ -98,7 +98,7 @@ Validado. Os critérios estão no [README raiz](../README.md#legenda-de-status).
 | 06 | **Implementado e reexecutado** | Notebook adaptado; `hand.tif` regenerado idêntico em 2026-12-15 |
 | 07 | **Executado** (reprodução de inferência) | Métricas reproduzidas exatamente em 2026-12-15 |
 | 08 | **Proposto** (enunciado) | Os requisitos foram atendidos depois, na PoC |
-| PoC | **Implementado e testado** | 61 testes automatizados; execução ponta a ponta |
+| PoC | **Implementado e testado** | 61 testes automatizados (63 após a etapa 2026-12); execução ponta a ponta |
 | MVP | **Implementado e testado** (coletivo) | 85 testes de backend + 50 de frontend + build + smoke test da API |
 | Qualquer unidade | **Não validado** | Nenhum teste de campo, com hardware ou com a Defesa Civil |
 
