@@ -5,11 +5,12 @@
 
 ## Da PoC ao MVP
 
-Depois da entrega da PoC, Nyrx **liderou a continuidade do projeto**. Ela
-mobilizou uma equipe com **Pedro Zanette**, **Pedro Silva** e **João Benvenutti**
-para consolidar os trabalhos individuais em um produto único, o **FloodGuard /
-Nelumbo**, e levou a iniciativa ao programa de incubação do **Inova SENAI**, onde
-o projeto **chegou à etapa final**.
+Depois da entrega da PoC, Nyrx **idealizou e liderou a continuidade do
+projeto**. Ela mobilizou as pessoas e articulou uma equipe com **Pedro Zanette**,
+**Pedro Silva** e **João Benvenutti** para consolidar os trabalhos individuais em
+um produto único, o **FloodGuard / Nelumbo**, e conduziu a proposta ao programa
+de incubação do **Inova SENAI**, onde o projeto **chegou à etapa final**. O
+desenvolvimento do MVP é **coletivo**.
 
 O MVP **não é uma evolução direta do código da PoC**. Ele consolida componentes
 de vários repositórios da equipe, e a origem de cada um está documentada pela
@@ -23,7 +24,7 @@ de produto "Nelumbo" apresentada à banca. Ver [arquitetura-geral, seção 5](..
 |---|---|
 | [`mvp-floodguard/`](mvp-floodguard/README.md) | Cópia do monorepo (API FastAPI, web React, PostGIS, pipeline geo), **preservada como recebida**, mais um README de navegação e uma nota de atualização |
 | [`evidencias/`](evidencias/) | Testes e smoke test executados em 2026-12-15 |
-| `link-demo-vercel.txt` | Endereço da demonstração publicada: <https://nelumbo-floodguard-role-demo.vercel.app/painel> (**não verificado** nesta organização) |
+| [`demo-publicada.md`](demo-publicada.md) | Endereço da demonstração publicada (Vercel) e situação da verificação de acesso. Convertido de `link-demo-vercel.txt` em 2026-12 |
 
 ## Situação verificada (2026-12-15)
 

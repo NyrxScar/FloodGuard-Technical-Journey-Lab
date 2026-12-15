@@ -46,6 +46,23 @@ Ver [tutorial NDVI e histogramas](../../materiais-educacionais/tutoriais/02-ndvi
   - Essas observações **não alteram** a conclusão qualitativa: a distribuição de
     São Paulo é mais heterogênea.
 
+### Impacto da leitura "densidade = milhares de pixels" (aprofundamento 2026-12)
+
+| Afirmação do relatório | Continua válida? | Por quê |
+|---|---|---|
+| "A maior concentração está entre 0,0 e 0,25" | **Sim** | Com barras de mesma largura, a altura da densidade é proporcional à contagem. A **ordem** entre as barras não muda |
+| "Predomínio de vegetação rala" | **Sim, com ressalva** | A forma da distribuição está certa. Mas "predomínio" deveria vir com a fração, que é **altura × largura da barra**: 2,0 × 0,05 ≈ 10 % por barra, se a largura for 0,05. A largura não aparece no PDF, então a fração exata não pode ser recuperada |
+| "Frequência em escala de milhares de pixels" | **Não** | É densidade de probabilidade. Um município com milhões de pixels de 10 m não caberia numa escala de 0 a 2 mil |
+| "Valores negativos têm contagem < 0,25" | **Não, como contagem** | 0,25 é densidade. Com largura de 0,05, isso equivale a cerca de 1,25 % dos pixels **por barra**. Somadas, as barras negativas podem representar uma área relevante (rios e represas) |
+| Comparar o histograma de São Paulo com o da primeira região | **Sim, e só com densidade** | A densidade normaliza pelo número de pixels, então regiões de tamanhos diferentes ficam comparáveis. Com contagens brutas, a região maior pareceria "ter mais vegetação" só por ser maior |
+
+**Consequência prática:** o erro não muda o diagnóstico qualitativo, mas
+impediria transformar o histograma em números para um *trigger* (por exemplo,
+"se mais de 30 % da área tiver NDVI < 0,2..."). Para isso, a fração precisa ser
+calculada **diretamente** (`np.mean(ndvi < 0.2)`), e não lida da altura do
+gráfico. O [exemplo executável](../../materiais-educacionais/exemplos/ndvi_sintetico.py)
+mostra os dois cálculos e confere que coincidem.
+
 ## Dificuldades, limitações e soluções
 | Limitação | Situação |
 |---|---|

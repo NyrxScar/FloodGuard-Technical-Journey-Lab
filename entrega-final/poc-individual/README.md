@@ -7,6 +7,13 @@
 > 4. Na execução de demonstração as três estações caem em classes HAND ALTA ou MÉDIA, e o resultado é 6 ALERTA e 3 CRÍTICO. O comportamento "mesmo nível de água, terreno diferente, classe diferente" **não aparece nessa demo**, mas está **comprovado por teste automatizado** (`tests/test_risk_engine.py::test_mesmo_nivel_terreno_diferente_classes_diferentes`).
 > 5. **Testes automatizados** foram adicionados em `tests/` (61 testes, todos aprovados em 2026-12-15).
 > 6. Os limiares (2,5 m; 1,2 m; peso 0,60 etc.) são **demonstrativos**, não calibrados. O motor estima **perigo** (nível d'água + suscetibilidade do terreno). Ele **não** modela exposição nem vulnerabilidade, portanto não produz "risco" no sentido completo.
+>
+> **Acréscimos da etapa de aprimoramento (2026-12):**
+>
+> 7. O diferencial HAND agora também tem **demonstração executável** com pontos reais da matriz: [`../demonstracoes/diferencial_hand.py`](../demonstracoes/diferencial_hand.py). Com 1,9 m, os terrenos ALTA e MÉDIA dão ALERTA, e os BAIXA e MUITO BAIXA dão ATENÇÃO. A partir de 2,5 m tudo é CRÍTICO, porque esse limiar ignora o HAND.
+> 8. Um **protótipo** da lógica de failover (debounce, histerese, fila, deduplicação, CRC) existe em [`materiais-educacionais/exemplos/failover_comunicacao.py`](../../materiais-educacionais/exemplos/failover_comunicacao.py). Ele é testado só com **enlaces simulados**. Esta PoC continua **sem** failover implementado.
+> 9. Na seção de referências, o DOI citado para o HAND (`10.1029/2011WR011275`) **não existe** (consulta ao Crossref em 2026-12). O artigo de Nobre et al. (2011) tem o DOI [10.1016/j.jhydrol.2011.03.051](https://doi.org/10.1016/j.jhydrol.2011.03.051).
+> 10. São **63 testes** em `tests/` (61 + 2 da demonstração), todos aprovados.
 
 # Americas TechGuard
 ## Plataforma para Monitoramento e Apoio a Inundações — Prova de Conceito

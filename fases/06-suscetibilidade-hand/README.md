@@ -59,6 +59,7 @@ Procedimento: [reprodutibilidade.md](../../docs/reprodutibilidade.md#2-fase-6-ha
 |---|---|
 | [`fig01_ottobacias_blumenau.png`](hand/outputs_dem/fig01_ottobacias_blumenau.png), [`fig02_dem_blumenau.png`](hand/outputs_dem/fig02_dem_blumenau.png) | Entrega original |
 | [Mapa de suscetibilidade, **reprodução** 2026-12-15](evidencias/mapa-suscetibilidade-blumenau-reproducao-2026-12-15.png) | Gerado a partir do `hand.tif` original. O mapa final entregue não estava no acervo |
+| [HAND corrigido × entregue (2026-12)](experimentos/README.md) | Reprocessamento com NoData corrigido; tabela de classes e figura comparativa |
 | [Notebook de reprodução executado](evidencias/reproducao-celulas-selecionadas-2026-12-15.ipynb) | Células 8, 11, 14, 17, 28 e 29; `hand.tif` idêntico pixel a pixel (2809 × 1202, EPSG:4326) |
 
 ## Interpretação
@@ -70,15 +71,32 @@ Procedimento: [reprodutibilidade.md](../../docs/reprodutibilidade.md#2-fase-6-ha
   como **um** fator no motor da PoC.
 
 ## Revisão técnica: artefato de NoData (erro comum)
-A reexecução revelou que **34,6 % dos pixels "válidos" do DEM recortado valem
-−9999**. Esse é o NoData da fonte, mas a célula declara −32768. O Whitebox trata
-esses valores como terreno muito baixo, e o resultado é:
-- **26.664 pixels com HAND ≈ 0** (falsa classe ALTA) nas bordas nordeste e leste;
-- 3.710 pixels com HAND ≈ 10.000 m;
-- a classe ALTA passa de 10,6 % para **11,6 %** por causa do artefato.
+O DEM recortado declara NoData = −32768, mas os 1.168.527 pixels fora da bacia
+valem **−9999** (o NoData da fonte). O WhiteboxTools os trata como terreno muito
+baixo.
 
-O resultado original **não foi alterado**. A correção, que é declarar o NoData da
-fonte no recorte, está explicada no tutorial e já aparece no script da PoC. Ver
+Em 2026-12 o HAND foi **reprocessado com o NoData corrigido**, e o pipeline foi
+conferido: com o DEM original, ele reproduz o `hand.tif` entregue pixel a pixel.
+Ver o [experimento](experimentos/README.md). Dentro da área de contribuição
+(recorte do mapa final):
+
+| | Entregue | Corrigido |
+|---|---|---|
+| Classe ALTA (≤ 3 m) | 10,63 % | 10,61 % |
+| Pixels que mudam de classe | — | 1.723 (0,086 %), todos na borda |
+| HAND máximo | 10.648 m (3.710 px > 1.000 m) | 849 m |
+
+> **Retificação (2026-12):** a versão anterior desta seção afirmava que o
+> artefato elevava a classe ALTA de 10,6 % para 11,6 % e criava manchas nas
+> bordas nordeste e leste do mapa final. Os 11,6 % foram medidos **sem o recorte
+> pela bacia**. Os 26.664 pixels falsos de HAND ≈ 0 ficam **todos fora** do
+> polígono, e as manchas a nordeste e a leste **persistem** no HAND corrigido.
+> Elas indicam relevo baixo e plano, em parte ampliado pelo preenchimento de
+> depressões. O artefato importa para quem usa o `hand.tif` **sem recorte** (como
+> o `export_hand_json.py` da PoC). O resultado original continua preservado.
+
+A correção (declarar o NoData da fonte no recorte) já aparece no script da PoC e
+no notebook do MVP. Ver
 [R9](../../docs/revisao-tecnica.md#r9-artefato-hand-valor-9999-não-tratado-como-nodata-fase-6).
 
 ## Dificuldades, limitações e soluções
@@ -88,7 +106,7 @@ fonte no recorte, está explicada no tutorial e já aparece no script da PoC. Ve
 | Indisponibilidade de serviços (IBGE, ANADEM) | *Fallbacks* automáticos |
 | Notebook de teste interrompido (FillDepressions 8 %) | Substituído pela versão RAPIDO |
 | Origem exata do DEM (ANADEM ou Copernicus) | **Pendente** ([R14](../../docs/revisao-tecnica.md#r14-origem-do-dem-usado-na-fase-6-e-na-poc)) |
-| Limiares 3/10/25 m sem calibração local | Limitação. Validar com manchas de cheias históricas (por exemplo, 2008 e 2023) |
+| Limiares 3/10/25 m sem calibração local | Limitação. Plano de validação com cheias históricas em [experimentos/validacao-com-cheias-historicas.md](experimentos/validacao-com-cheias-historicas.md) (não executado: sem dados no acervo) |
 | O relatório não tem a "Etapa 2" nem conclusão | Registrado |
 | O notebook contém links para documentos pessoais no Google Docs | Mantidos como estavam. Revisão de acesso pendente ([dados-e-licencas](../../docs/dados-e-licencas.md#4-revisão-de-privacidade-2026-12-15)) |
 

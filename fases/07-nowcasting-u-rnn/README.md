@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Período** | 20/06–04/07/2026 |
-| **Status** | **Executado**: reprodução de inferência em CPU com pesos pré-treinados. Métricas **reproduzidas exatamente** em 2026-12-15. Sem treino próprio nem adaptação ao Brasil |
+| **Status** | **Executado**: reprodução de inferência em CPU com pesos pré-treinados (métricas **reproduzidas exatamente** em 2026-12-15). **Etapa 2026-12:** código portável CPU/GPU e **treino próprio em CPU** documentado em [`experimentos/`](experimentos/README.md). Sem adaptação ao Brasil |
 | **Avaliação** | "Concluída dentro do esperado" (1 pt), com uma trilha de aprendizagem em 10 passos |
 | **Autoria** | Estudo, guia de execução e adaptações para CPU: Nyrx. Código, pesos e dataset: Cao et al. ([holmescao/U-RNN](https://github.com/holmescao/U-RNN), MIT) |
 | **Entrega** | [`repositorio-entregue/README.md`](repositorio-entregue/README.md) e [`repositorio-entregue/U-RNN/README.md`](repositorio-entregue/U-RNN/README.md) |
@@ -21,7 +21,8 @@ relacioná-lo ao Americas TechGuard.
 Nowcasting; U-Net com ConvGRU ("U-like"); *Sliding Window-based Pre-warming*
 (SWP); UrbanFlood24 Lite (8 m, passos de 10 min, 36 passos = 6 h, 128 × 128);
 métricas R², RMSE, MAE e CSI; PyTorch.
-Ver [tutorial U-RNN em CPU](../../materiais-educacionais/tutoriais/06-u-rnn-em-cpu.md).
+Ver [tutorial U-RNN em CPU](../../materiais-educacionais/tutoriais/06-u-rnn-em-cpu.md) (inferência) e
+[U-RNN do zero](../../materiais-educacionais/tutoriais/08-u-rnn-do-zero.md) (memória, treino, inferência e métricas).
 
 ## O que foi realizado
 - Estudo técnico: problema, entradas e saídas, arquitetura e SWP.
@@ -31,7 +32,15 @@ Ver [tutorial U-RNN em CPU](../../materiais-educacionais/tutoriais/06-u-rnn-em-c
   com métricas e figuras.
 - Guia de execução passo a passo, com 11 etapas.
 
-## Resultados (reexecução independente em 2026-12-15)
+**Etapa de aprimoramento (2026-12), feita depois da entrega:**
+- Código entregue tornado **portável CPU/GPU** (`--device auto`, padrão), com regressão de métricas idêntica.
+- **Treino em CPU** com divisão treino/validação/teste, checkpoints e retomada. Descoberto e contornado um
+  defeito no treino original (cabeça `cls` sem gradiente; perda constante).
+- Linhas de base ("evento análogo" e "tudo seco") e uma **duplicata** treino/teste no UrbanFlood24 Lite.
+- Resultados e limitações: [experimentos/README.md](experimentos/README.md). Treino e inferência são
+  reportados separadamente; os números da tabela abaixo são de **inferência** com os pesos dos autores.
+
+## Resultados de inferência (pesos dos autores; reexecução independente em 2026-12-15)
 | Evento | R² | RMSE (m) | CSI |
 |---|---|---|---|
 | r100y | 0,9808 | 0,0197 | 0,9418 |
@@ -50,7 +59,10 @@ Evidência: [log da reexecução](evidencias/reexecucao-inferencia-cpu-2026-12-1
   métricas não dizem nada sobre Blumenau.
 - Os passos 0/11/23/35 correspondem a cerca de 10, 120, 240 e 360 min ([R3](../../docs/revisao-tecnica.md#r3-passos-temporais-do-urbanflood24-lite)).
 - O README entregue diz que `.cuda()` foi trocado por `.cpu()`, mas a linha 136 de
-  `ConvRNN.py` mantém `.cuda()`. Ela não é executada no caminho usado ([R2](../../docs/revisao-tecnica.md#r2-readme--código-cuda--cpu-u-rnn)).
+  `ConvRNN.py` mantinha `.cuda()` ([R2](../../docs/revisao-tecnica.md#r2-readme--código-cuda--cpu-u-rnn)).
+  **Corrigido em 2026-12:** os tensores seguem o dispositivo da entrada (`[2026-12]` no código).
+- Uma linha de base que copia o evento de treino mais parecido atinge R² 0,9897 no teste,
+  o que mostra que o R² alto, sozinho, não demonstra generalização ([detalhes](experimentos/README.md#linhas-de-base-e-duplicata-no-dataset)).
 
 Essas observações foram acrescentadas como **nota no topo** do README entregue. O
 texto original foi mantido.
@@ -58,7 +70,7 @@ texto original foi mantido.
 ## Dificuldades, limitações e soluções
 | Dificuldade ou limitação | Solução ou situação |
 |---|---|
-| Sem GPU | CPU com pesos prontos. O treino não foi feito nem na entrega original |
+| Sem GPU | Na entrega: CPU com pesos prontos, sem treino. Em 2026-12: treino em CPU (4 threads) documentado em [experimentos/](experimentos/README.md); não há medição em GPU |
 | Feedback: "muito dependente da estrutura oficial", sem adaptação ao Brasil, sem camada de alerta | Registrado. A trilha de 10 passos do orientador virou a [espinha da camada educacional](../../materiais-educacionais/README.md#método-a-trilha-de-10-passos) |
 | Dataset e checkpoint não versionados | Links de download no README entregue |
 | **Não integrado à PoC nem ao MVP** | Aparece apenas no roadmap ([arquitetura](../../docs/arquitetura-geral.md)) |

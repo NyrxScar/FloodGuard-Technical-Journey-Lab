@@ -36,9 +36,9 @@ Diagrama: [arquitetura-geral.md, seção 3](../docs/arquitetura-geral.md#3-imple
 | Simulador, contrato, compactação | **Testado** | [pytest (61 testes)](evidencias/pytest-poc-2026-12-15.txt) |
 | Motor de risco e contingência | **Testado** | Idem |
 | Execução ponta a ponta | **Executado** | [log](evidencias/execucao-poc-2026-12-15.txt) · [amostra da saída](evidencias/amostra-telemetry_processed_with_risk-2026-12-15.json) |
-| Diferencial do HAND (mesmo nível, classes diferentes) | **Testado** por teste dedicado (1,9 m: ALERTA na várzea, ATENÇÃO no terraço). A demonstração padrão mostra 6 ALERTA e 3 CRÍTICO | `test_mesmo_nivel_terreno_diferente_classes_diferentes` |
+| Diferencial do HAND (mesmo nível, classes diferentes) | **Testado** por teste dedicado (1,9 m: ALERTA na várzea, ATENÇÃO no terraço). A demonstração padrão mostra 6 ALERTA e 3 CRÍTICO. *2026-12:* demonstração dedicada com o motor original e a amostra real | `test_mesmo_nivel_terreno_diferente_classes_diferentes`; [`demonstracoes/diferencial_hand.py`](demonstracoes/diferencial_hand.py) (+2 testes) |
 | Pipeline HAND em script | Implementado, **não reexecutado** | Exige cerca de 2 GB de download |
-| Failover LoRaWAN → Meshtastic | **Planejado**: o simulador só rotula estados | [R4](../docs/revisao-tecnica.md#r4-failover-automático-lorawan--meshtastic-com-debounce-poc) |
+| Failover LoRaWAN → Meshtastic | **Planejado**: o simulador só rotula estados. *2026-12:* desenho e protótipo **simulado** fora da PoC ([comunicacao-failover](../docs/comunicacao-failover.md)); não integrado | [R4](../docs/revisao-tecnica.md#r4-failover-automático-lorawan--meshtastic-com-debounce-poc) |
 | Hardware, API Node, app, push, PostGIS | **Planejado** (README da PoC, parte 2) | — |
 
 ### Como executar
