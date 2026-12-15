@@ -47,9 +47,9 @@ coletiva. Linha do tempo detalhada em [docs/trajetoria.md](docs/trajetoria.md).
 | [04](fases/04-setup-tecnico/README.md) | Setup técnico integrado (artigo SBC) | Proposto |
 | [05](fases/05-ndvi/README.md) | NDVI e risco de inundação | Executado |
 | [06](fases/06-suscetibilidade-hand/README.md) | Suscetibilidade com HAND em Blumenau | Implementado; reexecutado |
-| [07](fases/07-nowcasting-u-rnn/README.md) | Nowcasting com U-RNN (CPU) | Executado; reexecutado |
+| [07](fases/07-nowcasting-u-rnn/README.md) | Nowcasting com U-RNN (CPU) | Executado; reexecutado; treino próprio em CPU (2026-12) |
 | [08](fases/08-integracao-lora-json/README.md) | LoRa/Meshtastic, JSON e alertas | Requisitos atendidos na PoC |
-| **[Entrega final](entrega-final/README.md)** | **PoC individual**: telemetria JSON + HAND + motor de risco explicável | **Implementado e testado** (61 testes) |
+| **[Entrega final](entrega-final/README.md)** | **PoC individual**: telemetria JSON + HAND + motor de risco explicável | **Implementado e testado** (63 testes) |
 | [Continuidade](continuidade-do-projeto/README.md) | MVP FloodGuard (equipe) e incubação Inova SENAI | Implementado e testado (85 + 50 testes) |
 | [Complementares](complementares/) | FEBRACE 2024 (bioplástico) e atividades de cultura | — |
 | [Materiais educacionais](materiais-educacionais/README.md) | Tutoriais, exercícios e desafios em 4 níveis | Escrito em 2026-12 |
@@ -72,10 +72,12 @@ campo). **Nenhuma unidade está validada em campo.**
 
 ## Resultados verificados (2026-12-15)
 
-- **PoC:** 61/61 testes; 9 payloads válidos; −60,67 % de bytes com a compactação.
-- **HAND (Fase 6):** reexecução gerou um `hand.tif` **idêntico** ao entregue e revelou um artefato de NoData, documentado e não ocultado.
-- **U-RNN (Fase 7):** métricas reproduzidas exatamente (R² médio 0,9890; CSI 0,9512), em CPU.
+- **PoC:** 63/63 testes (61 na 1ª rodada + 2 da demonstração do diferencial HAND); 9 payloads válidos; −60,67 % de bytes com a compactação.
+- **HAND (Fase 6):** reexecução gerou um `hand.tif` **idêntico** ao entregue e revelou um artefato de NoData, documentado e não ocultado. Na etapa 2026-12, o HAND foi **recalculado com o NoData corrigido**: dentro da área de estudo, só 0,086 % dos pixels mudam de classe ([experimentos](fases/06-suscetibilidade-hand/experimentos/README.md)).
+- **U-RNN (Fase 7):** inferência com os pesos dos autores reproduzida exatamente (R² médio 0,9890; CSI 0,9512), em CPU. Na etapa 2026-12: código portável CPU/GPU, **treino próprio em CPU**, linhas de base e uma duplicata treino/teste no dataset ([experimentos](fases/07-nowcasting-u-rnn/experimentos/README.md)).
 - **MVP:** 85/85 (backend), 50/50 (frontend), build OK; PostGIS bloqueado por falta de Docker.
+
+- **Etapa 2026-12 (análises, não implementações no sistema):** [sensibilidade dos pesos do motor de risco](docs/modelagem-de-risco.md), [desenho e protótipo simulado do failover](docs/comunicacao-failover.md) (não integrado; sem rádio) e [verificação de links externos](docs/relatorio-de-links.md).
 
 Detalhes, comandos e limitações: [relatório de testes](docs/relatorio-de-testes.md) ·
 [revisão técnica](docs/revisao-tecnica.md) · [reprodutibilidade](docs/reprodutibilidade.md).
@@ -94,6 +96,9 @@ SciPy (KDTree) · pyproj · Folium · FastAPI · React · Leaflet · PostGIS · 
 [Dados e licenças](docs/dados-e-licencas.md) ·
 [Glossário](docs/glossario.md) ·
 [Referências](docs/referencias.md) ·
+[Modelagem de risco](docs/modelagem-de-risco.md) ·
+[Comunicação e failover](docs/comunicacao-failover.md) ·
+[Relatório de links](docs/relatorio-de-links.md) ·
 [Histórico de organização](docs/historico-de-organizacao.md) ·
 [Como contribuir](CONTRIBUTING.md)
 
