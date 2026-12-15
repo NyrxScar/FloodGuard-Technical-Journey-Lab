@@ -56,6 +56,8 @@ def select_device(device='', batch_size=0, newline=True):
     s = f'Python-{platform.python_version()} torch-{torch.__version__} '
     device = str(device).strip().lower().replace(
         'cuda:', '').replace('none', '')  # to string, 'cuda:0' to '0'
+    if device in ('auto', 'cuda'):  # [2026-12 portabilidade] seleção automática
+        device = ''
     cpu = device == 'cpu'
     mps = device == 'mps'  # Apple Metal Performance Shaders (MPS)
     if cpu or mps:

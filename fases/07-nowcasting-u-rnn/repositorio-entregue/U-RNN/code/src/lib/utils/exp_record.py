@@ -4,7 +4,9 @@ import hashlib
 import os
 import pandas as pd
 import wandb
-import git
+# [2026-12] `import git` (GitPython) movido para dentro de git_code(): a
+# dependência não consta de requirements.txt/pyproject.toml e impedia
+# `python main.py` de iniciar. git_code() não é chamada em nenhum ponto.
 
 
 def git_code(commit_info=""):
@@ -15,6 +17,8 @@ def git_code(commit_info=""):
     Parameters:
     - commit_info: A string message to use for the commit.
     """
+    import git  # dependência opcional (GitPython)
+
     repo_dir = os.getcwd()
     repo = git.Repo(repo_dir)
     repo.git.add(".")

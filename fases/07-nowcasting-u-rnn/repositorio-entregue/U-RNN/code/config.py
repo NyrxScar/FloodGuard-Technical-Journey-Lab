@@ -175,7 +175,10 @@ def ArgumentParsers(
     parser.add_argument("--blocks",         type=int, default=3,  help="Number of encoder-decoder stages.")
 
     # ── Hardware & runtime ─────────────────────────────────────────────────────
-    parser.add_argument("--device",  default="0", type=str, help="GPU device ID(s) to use.")
+    # [2026-12 portabilidade] padrão era "0" (exigia CUDA). "auto" usa CUDA se
+    # disponível, senão MPS, senão CPU. Também aceita "cpu", "mps", "0", "0,1".
+    parser.add_argument("--device",  default="auto", type=str,
+                        help="Device: auto | cpu | mps | GPU id(s), e.g. 0 or 0,1.")
     parser.add_argument("--amp",     action="store_true",   help="Enable mixed-precision training (FP16).")
     parser.add_argument("--resume",  type=_str2bool, help="Resume from the last checkpoint.")
     parser.add_argument("--pretrain_path", type=str, default="",

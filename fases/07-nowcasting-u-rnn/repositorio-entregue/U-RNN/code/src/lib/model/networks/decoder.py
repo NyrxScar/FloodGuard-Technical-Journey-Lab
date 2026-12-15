@@ -129,7 +129,8 @@ class Decoder(nn.Module):
         """
         if decoder_states is None:
             # Zero-initialise decoder state for the deepest stage's first step
-            decoder_states = torch.zeros_like(encoder_states).cuda()
+            # [2026-12 portabilidade] era `.cuda()`; zeros_like já herda o dispositivo.
+            decoder_states = torch.zeros_like(encoder_states)
 
         # Combine encoder skip and decoder hidden state into 2F-channel hidden state
         state = torch.cat((encoder_states, decoder_states), dim=1)

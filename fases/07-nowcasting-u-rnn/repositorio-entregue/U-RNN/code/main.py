@@ -355,7 +355,7 @@ def load_model(args, device, local_rank, rank):
         for state in optimizer.state.values():
             for k, v in state.items():
                 if torch.is_tensor(v):
-                    state[k] = v.cuda()
+                    state[k] = v.to(device)  # [2026-12 portabilidade] era v.cuda()
 
         cur_epoch = model_info["epoch"] + 1
 
@@ -974,7 +974,7 @@ def load_dataset(args, local_rank, rank):
         shuffle=(train_sampler is None),
         num_workers=num_workers,
         sampler=train_sampler,
-        pin_memory=True,
+        pin_memory=torch.cuda.is_available(),  # [2026-12] era True
         drop_last=True
     )
 
@@ -984,7 +984,7 @@ def load_dataset(args, local_rank, rank):
         shuffle=False,
         num_workers=num_workers,
         sampler=test_sampler,
-        pin_memory=True,
+        pin_memory=torch.cuda.is_available(),  # [2026-12] era True
         drop_last=False
     )
 

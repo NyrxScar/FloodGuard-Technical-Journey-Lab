@@ -753,7 +753,7 @@ def load_dataset(args, local_rank):
         shuffle=False,
         num_workers=1,
         sampler=test_sampler,
-        pin_memory=True,
+        pin_memory=torch.cuda.is_available(),  # [2026-12] era True
         drop_last=False
     )
 

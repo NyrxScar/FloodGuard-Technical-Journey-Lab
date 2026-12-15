@@ -132,8 +132,11 @@ class CGRU_cell(nn.Module):
         """
         if hidden_state is None:
             # Zero-initialize encoder hidden state at the start of each sequence
+            # [2026-12 portabilidade] era `.cuda()`: cria o estado no mesmo
+            # dispositivo da entrada (CPU, CUDA ou MPS).
             htprev = torch.zeros(inputs.size(1), self.num_features,
-                                 self.shape[0], self.shape[1]).cuda()
+                                 self.shape[0], self.shape[1],
+                                 device=inputs.device, dtype=inputs.dtype)
         else:
             htprev = hidden_state  # (B, F) for encoder or (B, 2F) for decoder
 
@@ -142,8 +145,11 @@ class CGRU_cell(nn.Module):
         for index in range(seq_len):
             if inputs is None:
                 # Decoder stage-3: no input from previous stage (deepest level)
+                # [2026-12 portabilidade] era `.cpu()` (adaptação da entrega,
+                # que quebrava a execução em GPU): segue o dispositivo de htprev.
                 x = torch.zeros(htprev.size(0), self.input_channels,
-                                self.shape[0], self.shape[1]).cpu()
+                                self.shape[0], self.shape[1],
+                                device=htprev.device, dtype=htprev.dtype)
             else:
                 x = inputs[index, ...]  # (B, in_ch, H, W)
 
