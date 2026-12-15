@@ -1,0 +1,270 @@
+{
+  "metadados": {
+    "processado_em": "2026-12-15T20:13:35.422047+00:00",
+    "motor_risco": "Americas TechGuard Geo-Risk Engine v1.0",
+    "fonte_hand": "hand_metrics.json",
+    "max_hand_distance_meters": 500.0,
+    "total_processado": 9,
+    "resumo_classificacao": {
+      "SEGURO": 0,
+      "ATENCAO": 0,
+      "ALERTA": 6,
+      "CRITICO": 3
+    },
+    "total_execucoes_contingencia": 0
+  },
+  "telemetria_com_risco": [
+    {
+      "message_id": "4594b087-6a98-40d3-b71f-0277e17bd2cb",
+      "station_id": "ATG_BLU_001",
+      "timestamp": "2026-12-15T20:13:34.735465+00:00",
+      "location": {
+        "latitude": -26.9165,
+        "longitude": -49.0715
+      },
+      "network_status": "connected",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_001/telemetry",
+      "simulation_processing_time_ms": 1.074,
+      "battery": {
+        "level_percent": 99.95
+      },
+      "readings": {
+        "water_level_m": 1.9,
+        "rainfall_accumulated_mm": 2.5
+      },
+      "risk_assessment": {
+        "hand_value_m": 1.79,
+        "hand_risk_factor": 1.0,
+        "topographic_susceptibility": "ALTA",
+        "hand_match_distance_m": 29.44,
+        "risk_classification": "ALERTA",
+        "risk_justification": "Nível de água moderado (1.9m) em zona de elevada vulnerabilidade topográfica (HAND 1.79m - Classe ALTA). Risco elevado pelo terreno.",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "ae078cb7-116e-4b60-b66e-f28387dca1ed",
+      "station_id": "ATG_BLU_002",
+      "timestamp": "2026-12-15T20:13:34.736548+00:00",
+      "location": {
+        "latitude": -26.9201,
+        "longitude": -49.0652
+      },
+      "network_status": "connected",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_002/telemetry",
+      "simulation_processing_time_ms": 1.058,
+      "battery": {
+        "level_percent": 99.95
+      },
+      "readings": {
+        "water_level_m": 1.9,
+        "rainfall_accumulated_mm": 2.5
+      },
+      "risk_assessment": {
+        "hand_value_m": 8.12,
+        "hand_risk_factor": 0.6,
+        "topographic_susceptibility": "MEDIA",
+        "hand_match_distance_m": 94.85,
+        "risk_classification": "ALERTA",
+        "risk_justification": "Nível de água moderado (1.9m) em zona de elevada vulnerabilidade topográfica (HAND 8.12m - Classe MEDIA). Risco elevado pelo terreno.",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "dbecc105-0a79-42e6-94ea-2066b2063888",
+      "station_id": "ATG_BLU_003",
+      "timestamp": "2026-12-15T20:13:34.737633+00:00",
+      "location": {
+        "latitude": -26.9112,
+        "longitude": -49.082
+      },
+      "network_status": "connected",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_003/telemetry",
+      "simulation_processing_time_ms": 1.061,
+      "battery": {
+        "level_percent": 99.95
+      },
+      "readings": {
+        "water_level_m": 1.9,
+        "rainfall_accumulated_mm": 2.5
+      },
+      "risk_assessment": {
+        "hand_value_m": 1.65,
+        "hand_risk_factor": 1.0,
+        "topographic_susceptibility": "ALTA",
+        "hand_match_distance_m": 17.37,
+        "risk_classification": "ALERTA",
+        "risk_justification": "Nível de água moderado (1.9m) em zona de elevada vulnerabilidade topográfica (HAND 1.65m - Classe ALTA). Risco elevado pelo terreno.",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "321c2927-b6ea-4baf-b409-40c4c6eaaa0a",
+      "station_id": "ATG_BLU_001",
+      "timestamp": "2026-12-15T20:13:34.738730+00:00",
+      "location": {
+        "latitude": -26.9165,
+        "longitude": -49.0715
+      },
+      "network_status": "fallback_active",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_001/telemetry",
+      "simulation_processing_time_ms": 1.061,
+      "battery": {
+        "level_percent": 99.9
+      },
+      "readings": {
+        "water_level_m": 2.3,
+        "rainfall_accumulated_mm": 5.0
+      },
+      "risk_assessment": {
+        "hand_value_m": 1.79,
+        "hand_risk_factor": 1.0,
+        "topographic_susceptibility": "ALTA",
+        "hand_match_distance_m": 29.44,
+        "risk_classification": "ALERTA",
+        "risk_justification": "Nível de água moderado (2.3m) em zona de elevada vulnerabilidade topográfica (HAND 1.79m - Classe ALTA). Risco elevado pelo terreno.",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "24d57024-d69d-423d-b0d7-d623d0191ac2",
+      "station_id": "ATG_BLU_002",
+      "timestamp": "2026-12-15T20:13:34.739817+00:00",
+      "location": {
+        "latitude": -26.9201,
+        "longitude": -49.0652
+      },
+      "network_status": "debouncing",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_002/telemetry",
+      "simulation_processing_time_ms": 1.062,
+      "battery": {
+        "level_percent": 99.9
+      },
+      "readings": {
+        "water_level_m": 2.3,
+        "rainfall_accumulated_mm": 5.0
+      },
+      "risk_assessment": {
+        "hand_value_m": 8.12,
+        "hand_risk_factor": 0.6,
+        "topographic_susceptibility": "MEDIA",
+        "hand_match_distance_m": 94.85,
+        "risk_classification": "ALERTA",
+        "risk_justification": "Nível de água moderado (2.3m) em zona de elevada vulnerabilidade topográfica (HAND 8.12m - Classe MEDIA). Risco elevado pelo terreno.",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "173cb4cb-fd2c-431b-b797-244e9f0ab7fe",
+      "station_id": "ATG_BLU_003",
+      "timestamp": "2026-12-15T20:13:34.740988+00:00",
+      "location": {
+        "latitude": -26.9112,
+        "longitude": -49.082
+      },
+      "network_status": "fallback_active",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_003/telemetry",
+      "simulation_processing_time_ms": 1.126,
+      "battery": {
+        "level_percent": 99.9
+      },
+      "readings": {
+        "water_level_m": 2.3,
+        "rainfall_accumulated_mm": 5.0
+      },
+      "risk_assessment": {
+        "hand_value_m": 1.65,
+        "hand_risk_factor": 1.0,
+        "topographic_susceptibility": "ALTA",
+        "hand_match_distance_m": 17.37,
+        "risk_classification": "ALERTA",
+        "risk_justification": "Nível de água moderado (2.3m) em zona de elevada vulnerabilidade topográfica (HAND 1.65m - Classe ALTA). Risco elevado pelo terreno.",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "0e31d3e1-4e32-43cb-98e6-b0cfc8f017fb",
+      "station_id": "ATG_BLU_001",
+      "timestamp": "2026-12-15T20:13:34.742190+00:00",
+      "location": {
+        "latitude": -26.9165,
+        "longitude": -49.0715
+      },
+      "network_status": "unavailable",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_001/telemetry",
+      "simulation_processing_time_ms": 1.169,
+      "battery": {
+        "level_percent": 99.85
+      },
+      "readings": {
+        "water_level_m": 2.7,
+        "rainfall_accumulated_mm": 7.5
+      },
+      "risk_assessment": {
+        "hand_value_m": 1.79,
+        "hand_risk_factor": 1.0,
+        "topographic_susceptibility": "ALTA",
+        "hand_match_distance_m": 29.44,
+        "risk_classification": "CRITICO",
+        "risk_justification": "Nível crítico de água (2.7m) superou o limiar de emergência. Suscetibilidade local HAND: ALTA (1.79m).",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "b7b4a582-663d-4556-a761-195a4280dea9",
+      "station_id": "ATG_BLU_002",
+      "timestamp": "2026-12-15T20:13:34.743387+00:00",
+      "location": {
+        "latitude": -26.9201,
+        "longitude": -49.0652
+      },
+      "network_status": "unavailable",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_002/telemetry",
+      "simulation_processing_time_ms": 1.17,
+      "battery": {
+        "level_percent": 99.85
+      },
+      "readings": {
+        "water_level_m": 2.7,
+        "rainfall_accumulated_mm": 7.5
+      },
+      "risk_assessment": {
+        "hand_value_m": 8.12,
+        "hand_risk_factor": 0.6,
+        "topographic_susceptibility": "MEDIA",
+        "hand_match_distance_m": 94.85,
+        "risk_classification": "CRITICO",
+        "risk_justification": "Nível crítico de água (2.7m) superou o limiar de emergência. Suscetibilidade local HAND: MEDIA (8.12m).",
+        "contingency_mode": false
+      }
+    },
+    {
+      "message_id": "42ee0d4f-2592-4be1-8e5d-47c472acde24",
+      "station_id": "ATG_BLU_003",
+      "timestamp": "2026-12-15T20:13:34.744602+00:00",
+      "location": {
+        "latitude": -26.9112,
+        "longitude": -49.082
+      },
+      "network_status": "unavailable",
+      "simulated_mqtt_topic": "americas_techguard/simulated/ATG_BLU_003/telemetry",
+      "simulation_processing_time_ms": 1.19,
+      "battery": {
+        "level_percent": 99.85
+      },
+      "readings": {
+        "water_level_m": 2.7,
+        "rainfall_accumulated_mm": 7.5
+      },
+      "risk_assessment": {
+        "hand_value_m": 1.65,
+        "hand_risk_factor": 1.0,
+        "topographic_susceptibility": "ALTA",
+        "hand_match_distance_m": 17.37,
+        "risk_classification": "CRITICO",
+        "risk_justification": "Nível crítico de água (2.7m) superou o limiar de emergência. Suscetibilidade local HAND: ALTA (1.65m).",
+        "contingency_mode": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# =============================================================================
+# FloodGuard Technical Journey Lab — política de versionamento
+# Detalhes e justificativas: docs/dados-e-licencas.md
+# =============================================================================
+
+# --- 1. Privacidade e material de terceiros sem autorização de redistribuição ---
+# Originais com dados pessoais (CPF, caminhos pessoais) — mantidos só localmente.
+_privado-local/
+# Enunciados, e-mails, feedbacks e código-base fornecidos pelos orientadores.
+# Ficam no disco para rastreabilidade; os READMEs das fases os resumem.
+**/material-orientadores/
+
+# --- 2. Dados geoespaciais grandes ou de terceiros (obter pela fonte oficial) ---
+# Rasters (DEM, HAND e intermediários): grandes e regeneráveis.
+*.tif
+*.tiff
+*.sdat
+*.sgrd
+# Malha municipal IBGE 2023 (CC BY 4.0, ~460 MB) — baixada automaticamente pelos notebooks.
+fases/06-suscetibilidade-hand/hand/outputs_dem/BR_Municipios_2023.zip
+fases/06-suscetibilidade-hand/hand/outputs_dem/ibge_municipios_2023/
+# Saídas regeneradas do pipeline HAND.
+fases/06-suscetibilidade-hand/hand/outputs_hand/
+# UrbanFlood24 Lite e pesos pré-treinados do U-RNN (sem licença declarada na fonte).
+fases/07-nowcasting-u-rnn/repositorio-entregue/U-RNN/data/
+fases/07-nowcasting-u-rnn/repositorio-entregue/U-RNN/exp/*/save_model/
+*.pth
+*.pth.tar
+
+# --- 3. Ambientes, caches e builds ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+
+# --- 4. Sistema operacional / editores ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

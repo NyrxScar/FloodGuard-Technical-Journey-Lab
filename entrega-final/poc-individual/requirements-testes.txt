@@ -1,0 +1,9 @@
+# Dependências mínimas para executar a PoC (IOT/) e a suíte de testes (tests/).
+# Acrescentado na organização do portfólio (2026-12). O requirements.txt original,
+# que inclui o pipeline geoespacial completo de gis/, foi mantido sem alterações.
+# Versões validadas em 2026-12-15 com Python 3.12.3.
+numpy
+scipy
+pyproj
+folium
+pytest

@@ -1,0 +1,104 @@
+# Reexecução independente da inferência U-RNN (CPU) — 2026-12-15
+# Ambiente: Linux, Python 3.12.3, torch 2.15.0+cpu, WANDB_MODE=disabled; cópia isolada do repositório entregue
+$ cd U-RNN/code && python test.py --exp_config configs/lite.yaml --timestamp 20260316_130418_443889 --device cpu
+train_config: <copia-isolada>/U-RNN/code/configs/defaults/training.yaml
+data_config: <copia-isolada>/U-RNN/code/configs/defaults/data.yaml
+net_config: None
+exp_config: configs/lite.yaml
+local_rank: -1
+exp_name: U-RNN
+exp_root: ../exp
+exp_dir: ../exp/20260316_130418_443889
+timestamp: 20260316_130418_443889
+data_root: ../data/urbanflood24_lite
+input_height: 128
+input_width: 128
+historical_nums: 3
+duration: 36
+location: location1
+flood_max: 5000
+rain_max: 60.0
+cumsum_rain_max: 250.0
+flood_thres: 150.0
+viz_time_points: [0, 11, 23, 35]
+epochs: 1000
+batch_size: 1
+random_seed: 42
+num_workers: 0
+seq_num: 9
+window_size: 36
+train_event: True
+all_seq_train: False
+full_window_size: False
+wind_random: True
+prewarming: False
+lr: 0.01
+lr_min: 0.0001
+schedule_name: WarmUpCosineAnneal
+warm_up_iter: 10
+patience: 10
+factor: 0.9
+grad_clip: 1.0
+loss_name: FocalBCE_and_WMSE
+reduction: mean
+cls_thred: 0.5
+clstm: False
+use_checkpoint: False
+blocks: 3
+device: cpu
+amp: False
+resume: False
+pretrain_path: 
+test: True
+upload: False
+trt: False
+trt_model_dir: ../exp/20260316_130418_443889/tensorrt/
+train_list_file: ./src/lib/dataset/location1_train.txt
+test_list_file: ./src/lib/dataset/location1_test.txt
+save_loss_dir: ../exp/20260316_130418_443889/save_train_loss
+save_res_data_dir: ../exp/20260316_130418_443889/save_res_data
+save_model_dir: ../exp/20260316_130418_443889/save_model
+save_dir_flood_maps: ../exp/20260316_130418_443889/flood_maps
+save_fig_dir: ../exp/20260316_130418_443889/figs/
+save_metric_dir: ../exp/20260316_130418_443889/metrics/
+model_params: See wandb
+description: U-RNN training run.
+Loaded Dynamic2DFlood test with 4 samples (locations: 1, events: 4)
+loading model...
+loaded model:../exp/20260316_130418_443889/save_model/checkpoint_143_0.065581453.pth.tar
+Start testing...
+  0%|          | 0/4 [00:00<?, ?it/s]<venv>/lib/python3.12/site-packages/torch/utils/data/dataloader.py:1102: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+ 25%|██▌       | 1/4 [00:04<00:12,  4.04s/it] 50%|█████     | 2/4 [00:08<00:08,  4.38s/it] 75%|███████▌  | 3/4 [00:13<00:04,  4.50s/it]100%|██████████| 4/4 [00:17<00:00,  4.52s/it]                                             event_dir: ('../data/urbanflood24_lite/test/flood/location1/r100y_p0.5_d3h',)
+Infer with PyTorch...
+Test completed in 2.23 sec for 36 steps, 0.06 sec/step
+  r100y_p0.5_d3h: R2=0.9808  RMSE=0.0197m  MAE=0.0107m  CSI=0.9418
+event_dir: ('../data/urbanflood24_lite/test/flood/location1/r300y_p0.6_d3h',)
+Infer with PyTorch...
+Test completed in 3.01 sec for 36 steps, 0.08 sec/step
+  r300y_p0.6_d3h: R2=0.9919  RMSE=0.0143m  MAE=0.0089m  CSI=0.9465
+event_dir: ('../data/urbanflood24_lite/test/flood/location1/r200y_p0.5_d3h',)
+Infer with PyTorch...
+Test completed in 2.88 sec for 36 steps, 0.08 sec/step
+  r200y_p0.5_d3h: R2=0.9921  RMSE=0.0137m  MAE=0.0083m  CSI=0.9579
+event_dir: ('../data/urbanflood24_lite/test/flood/location1/r300y_p0.8_d3h',)
+Infer with PyTorch...
+Test completed in 3.03 sec for 36 steps, 0.08 sec/step
+  r300y_p0.8_d3h: R2=0.9912  RMSE=0.0146m  MAE=0.0093m  CSI=0.9587
+
+[Metrics] Saved → ../exp/20260316_130418_443889/metrics/metrics_epoch100.xlsx
+
+Event                                R2    RMSE(m)    MAE(m)   PeakR2     CSI
+--------------------------------------------------------------------------------
+r100y_p0.5_d3h                   0.9808     0.0197    0.0107   0.9967  0.9418
+r300y_p0.6_d3h                   0.9919     0.0143    0.0089   0.9977  0.9465
+r200y_p0.5_d3h                   0.9921     0.0137    0.0083   0.9985  0.9579
+r300y_p0.8_d3h                   0.9912     0.0146    0.0093   0.9974  0.9587
+--------------------------------------------------------------------------------
+MEAN                             0.9890     0.0156    0.0093   0.9976  0.9512
+STD                              0.0047     0.0024    0.0009   0.0006  0.0073
+
+
+real	0m22,518s
+user	1m35,124s
+sys	0m4,883s

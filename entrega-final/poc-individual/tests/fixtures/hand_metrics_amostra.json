@@ -1,0 +1,1571 @@
+{
+ "schema_version": "1.0.0",
+ "tipo": "HAND_SPATIAL_METRICS",
+ "area": "Blumenau/SC",
+ "gerado_em": "2026-08-05T19:48:18.700953+00:00",
+ "fonte": {
+  "modelo": "Height Above Nearest Drainage",
+  "arquivo_raster": "hand.tif",
+  "unidade": "metros",
+  "sample_step": 5,
+  "max_hand_operacional_m": 25.0
+ },
+ "classificacao": {
+  "ALTA": {
+   "intervalo_m": "0-3",
+   "peso_risco": 1.0
+  },
+  "MEDIA": {
+   "intervalo_m": "3-10",
+   "peso_risco": 0.6
+  },
+  "BAIXA": {
+   "intervalo_m": "10-25",
+   "peso_risco": 0.25
+  },
+  "MUITO_BAIXA": {
+   "intervalo_m": ">25",
+   "peso_risco": 0.05
+  }
+ },
+ "resumo": {
+  "total_metricas": 153,
+  "alta": 75,
+  "media": 23,
+  "baixa": 34,
+  "muito_baixa": 21
+ },
+ "descricao_amostra": "Subconjunto real de data/processed/hand_metrics.json (gerado pela PoC em 2026-08-05T19:48:18.700953+00:00): pontos a até 600 m das 3 estações simuladas. Usado nos testes automatizados.",
+ "metricas": [
+  {
+   "id": "HAND_1410_570",
+   "latitude": -26.9059351,
+   "longitude": -49.0821056,
+   "hand_m": 15.72,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1410_575",
+   "latitude": -26.9059351,
+   "longitude": -49.0807581,
+   "hand_m": 20.45,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1415_555",
+   "latitude": -26.9072826,
+   "longitude": -49.086148,
+   "hand_m": 7.02,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1415_560",
+   "latitude": -26.9072826,
+   "longitude": -49.0848005,
+   "hand_m": 2.14,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1415_565",
+   "latitude": -26.9072826,
+   "longitude": -49.0834531,
+   "hand_m": 1.68,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1415_570",
+   "latitude": -26.9072826,
+   "longitude": -49.0821056,
+   "hand_m": 6.6,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1415_575",
+   "latitude": -26.9072826,
+   "longitude": -49.0807581,
+   "hand_m": 21.79,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1415_580",
+   "latitude": -26.9072826,
+   "longitude": -49.0794106,
+   "hand_m": 1.76,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1415_585",
+   "latitude": -26.9072826,
+   "longitude": -49.0780632,
+   "hand_m": 1.64,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1420_555",
+   "latitude": -26.9086301,
+   "longitude": -49.086148,
+   "hand_m": 20.45,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1420_560",
+   "latitude": -26.9086301,
+   "longitude": -49.0848005,
+   "hand_m": 23.94,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1420_565",
+   "latitude": -26.9086301,
+   "longitude": -49.0834531,
+   "hand_m": 0.92,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1420_570",
+   "latitude": -26.9086301,
+   "longitude": -49.0821056,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1420_575",
+   "latitude": -26.9086301,
+   "longitude": -49.0807581,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1420_580",
+   "latitude": -26.9086301,
+   "longitude": -49.0794106,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1420_585",
+   "latitude": -26.9086301,
+   "longitude": -49.0780632,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1420_590",
+   "latitude": -26.9086301,
+   "longitude": -49.0767157,
+   "hand_m": 5.31,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1425_550",
+   "latitude": -26.9099776,
+   "longitude": -49.0874955,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1425_555",
+   "latitude": -26.9099776,
+   "longitude": -49.086148,
+   "hand_m": 6.75,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1425_560",
+   "latitude": -26.9099776,
+   "longitude": -49.0848005,
+   "hand_m": 28.97,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1425_565",
+   "latitude": -26.9099776,
+   "longitude": -49.0834531,
+   "hand_m": 12.0,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1425_570",
+   "latitude": -26.9099776,
+   "longitude": -49.0821056,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1425_575",
+   "latitude": -26.9099776,
+   "longitude": -49.0807581,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1425_580",
+   "latitude": -26.9099776,
+   "longitude": -49.0794106,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1425_585",
+   "latitude": -26.9099776,
+   "longitude": -49.0780632,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1425_590",
+   "latitude": -26.9099776,
+   "longitude": -49.0767157,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_550",
+   "latitude": -26.911325,
+   "longitude": -49.0874955,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_555",
+   "latitude": -26.911325,
+   "longitude": -49.086148,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_560",
+   "latitude": -26.911325,
+   "longitude": -49.0848005,
+   "hand_m": 9.45,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1430_565",
+   "latitude": -26.911325,
+   "longitude": -49.0834531,
+   "hand_m": 5.14,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1430_570",
+   "latitude": -26.911325,
+   "longitude": -49.0821056,
+   "hand_m": 1.65,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_575",
+   "latitude": -26.911325,
+   "longitude": -49.0807581,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_580",
+   "latitude": -26.911325,
+   "longitude": -49.0794106,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_585",
+   "latitude": -26.911325,
+   "longitude": -49.0780632,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_590",
+   "latitude": -26.911325,
+   "longitude": -49.0767157,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_605",
+   "latitude": -26.911325,
+   "longitude": -49.0726733,
+   "hand_m": 0.47,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_610",
+   "latitude": -26.911325,
+   "longitude": -49.0713258,
+   "hand_m": 1.02,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1430_615",
+   "latitude": -26.911325,
+   "longitude": -49.0699783,
+   "hand_m": 20.08,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1435_550",
+   "latitude": -26.9126725,
+   "longitude": -49.0874955,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_555",
+   "latitude": -26.9126725,
+   "longitude": -49.086148,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_560",
+   "latitude": -26.9126725,
+   "longitude": -49.0848005,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_565",
+   "latitude": -26.9126725,
+   "longitude": -49.0834531,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_570",
+   "latitude": -26.9126725,
+   "longitude": -49.0821056,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_575",
+   "latitude": -26.9126725,
+   "longitude": -49.0807581,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_580",
+   "latitude": -26.9126725,
+   "longitude": -49.0794106,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_585",
+   "latitude": -26.9126725,
+   "longitude": -49.0780632,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_590",
+   "latitude": -26.9126725,
+   "longitude": -49.0767157,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_595",
+   "latitude": -26.9126725,
+   "longitude": -49.0753682,
+   "hand_m": 0.7,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_600",
+   "latitude": -26.9126725,
+   "longitude": -49.0740207,
+   "hand_m": 3.18,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1435_605",
+   "latitude": -26.9126725,
+   "longitude": -49.0726733,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_610",
+   "latitude": -26.9126725,
+   "longitude": -49.0713258,
+   "hand_m": 0.14,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_615",
+   "latitude": -26.9126725,
+   "longitude": -49.0699783,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_620",
+   "latitude": -26.9126725,
+   "longitude": -49.0686308,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1435_625",
+   "latitude": -26.9126725,
+   "longitude": -49.0672834,
+   "hand_m": 12.88,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1440_555",
+   "latitude": -26.91402,
+   "longitude": -49.086148,
+   "hand_m": 1.34,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_560",
+   "latitude": -26.91402,
+   "longitude": -49.0848005,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_565",
+   "latitude": -26.91402,
+   "longitude": -49.0834531,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_570",
+   "latitude": -26.91402,
+   "longitude": -49.0821056,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_575",
+   "latitude": -26.91402,
+   "longitude": -49.0807581,
+   "hand_m": 2.01,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_580",
+   "latitude": -26.91402,
+   "longitude": -49.0794106,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_585",
+   "latitude": -26.91402,
+   "longitude": -49.0780632,
+   "hand_m": 3.84,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1440_590",
+   "latitude": -26.91402,
+   "longitude": -49.0767157,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_595",
+   "latitude": -26.91402,
+   "longitude": -49.0753682,
+   "hand_m": 1.64,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_600",
+   "latitude": -26.91402,
+   "longitude": -49.0740207,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_605",
+   "latitude": -26.91402,
+   "longitude": -49.0726733,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_610",
+   "latitude": -26.91402,
+   "longitude": -49.0713258,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_615",
+   "latitude": -26.91402,
+   "longitude": -49.0699783,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1440_620",
+   "latitude": -26.91402,
+   "longitude": -49.0686308,
+   "hand_m": 11.35,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1440_625",
+   "latitude": -26.91402,
+   "longitude": -49.0672834,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_560",
+   "latitude": -26.9153675,
+   "longitude": -49.0848005,
+   "hand_m": 1.37,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_565",
+   "latitude": -26.9153675,
+   "longitude": -49.0834531,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_570",
+   "latitude": -26.9153675,
+   "longitude": -49.0821056,
+   "hand_m": 1.62,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_575",
+   "latitude": -26.9153675,
+   "longitude": -49.0807581,
+   "hand_m": 4.12,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1445_580",
+   "latitude": -26.9153675,
+   "longitude": -49.0794106,
+   "hand_m": 31.44,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1445_590",
+   "latitude": -26.9153675,
+   "longitude": -49.0767157,
+   "hand_m": 10.61,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1445_595",
+   "latitude": -26.9153675,
+   "longitude": -49.0753682,
+   "hand_m": 8.36,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1445_600",
+   "latitude": -26.9153675,
+   "longitude": -49.0740207,
+   "hand_m": 2.14,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_605",
+   "latitude": -26.9153675,
+   "longitude": -49.0726733,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_610",
+   "latitude": -26.9153675,
+   "longitude": -49.0713258,
+   "hand_m": 0.18,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_615",
+   "latitude": -26.9153675,
+   "longitude": -49.0699783,
+   "hand_m": 5.66,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1445_620",
+   "latitude": -26.9153675,
+   "longitude": -49.0686308,
+   "hand_m": 17.34,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1445_625",
+   "latitude": -26.9153675,
+   "longitude": -49.0672834,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1445_630",
+   "latitude": -26.9153675,
+   "longitude": -49.0659359,
+   "hand_m": 16.68,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1445_635",
+   "latitude": -26.9153675,
+   "longitude": -49.0645884,
+   "hand_m": 17.56,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1445_640",
+   "latitude": -26.9153675,
+   "longitude": -49.063241,
+   "hand_m": 17.6,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1450_590",
+   "latitude": -26.9167149,
+   "longitude": -49.0767157,
+   "hand_m": 52.95,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1450_595",
+   "latitude": -26.9167149,
+   "longitude": -49.0753682,
+   "hand_m": 36.95,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1450_600",
+   "latitude": -26.9167149,
+   "longitude": -49.0740207,
+   "hand_m": 6.31,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1450_605",
+   "latitude": -26.9167149,
+   "longitude": -49.0726733,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1450_610",
+   "latitude": -26.9167149,
+   "longitude": -49.0713258,
+   "hand_m": 1.79,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1450_615",
+   "latitude": -26.9167149,
+   "longitude": -49.0699783,
+   "hand_m": 3.29,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1450_620",
+   "latitude": -26.9167149,
+   "longitude": -49.0686308,
+   "hand_m": 6.14,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1450_625",
+   "latitude": -26.9167149,
+   "longitude": -49.0672834,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1450_630",
+   "latitude": -26.9167149,
+   "longitude": -49.0659359,
+   "hand_m": 8.2,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1450_635",
+   "latitude": -26.9167149,
+   "longitude": -49.0645884,
+   "hand_m": 15.79,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1450_640",
+   "latitude": -26.9167149,
+   "longitude": -49.063241,
+   "hand_m": 13.0,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1450_645",
+   "latitude": -26.9167149,
+   "longitude": -49.0618935,
+   "hand_m": 12.86,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1450_650",
+   "latitude": -26.9167149,
+   "longitude": -49.060546,
+   "hand_m": 12.54,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1455_590",
+   "latitude": -26.9180624,
+   "longitude": -49.0767157,
+   "hand_m": 61.06,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1455_595",
+   "latitude": -26.9180624,
+   "longitude": -49.0753682,
+   "hand_m": 30.35,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1455_600",
+   "latitude": -26.9180624,
+   "longitude": -49.0740207,
+   "hand_m": 20.43,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1455_605",
+   "latitude": -26.9180624,
+   "longitude": -49.0726733,
+   "hand_m": 30.08,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1455_610",
+   "latitude": -26.9180624,
+   "longitude": -49.0713258,
+   "hand_m": 27.99,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1455_615",
+   "latitude": -26.9180624,
+   "longitude": -49.0699783,
+   "hand_m": 3.28,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1455_620",
+   "latitude": -26.9180624,
+   "longitude": -49.0686308,
+   "hand_m": 3.28,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1455_625",
+   "latitude": -26.9180624,
+   "longitude": -49.0672834,
+   "hand_m": 15.81,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1455_630",
+   "latitude": -26.9180624,
+   "longitude": -49.0659359,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1455_635",
+   "latitude": -26.9180624,
+   "longitude": -49.0645884,
+   "hand_m": 8.22,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1455_640",
+   "latitude": -26.9180624,
+   "longitude": -49.063241,
+   "hand_m": 16.34,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1455_645",
+   "latitude": -26.9180624,
+   "longitude": -49.0618935,
+   "hand_m": 15.02,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1455_650",
+   "latitude": -26.9180624,
+   "longitude": -49.060546,
+   "hand_m": 11.56,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1460_595",
+   "latitude": -26.9194099,
+   "longitude": -49.0753682,
+   "hand_m": 69.09,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1460_600",
+   "latitude": -26.9194099,
+   "longitude": -49.0740207,
+   "hand_m": 71.57,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1460_605",
+   "latitude": -26.9194099,
+   "longitude": -49.0726733,
+   "hand_m": 74.78,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1460_610",
+   "latitude": -26.9194099,
+   "longitude": -49.0713258,
+   "hand_m": 36.27,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1460_615",
+   "latitude": -26.9194099,
+   "longitude": -49.0699783,
+   "hand_m": 13.91,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1460_620",
+   "latitude": -26.9194099,
+   "longitude": -49.0686308,
+   "hand_m": 17.86,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1460_625",
+   "latitude": -26.9194099,
+   "longitude": -49.0672834,
+   "hand_m": 19.8,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1460_630",
+   "latitude": -26.9194099,
+   "longitude": -49.0659359,
+   "hand_m": 18.58,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1460_635",
+   "latitude": -26.9194099,
+   "longitude": -49.0645884,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1460_640",
+   "latitude": -26.9194099,
+   "longitude": -49.063241,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1460_645",
+   "latitude": -26.9194099,
+   "longitude": -49.0618935,
+   "hand_m": 14.04,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1460_650",
+   "latitude": -26.9194099,
+   "longitude": -49.060546,
+   "hand_m": 12.9,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1465_600",
+   "latitude": -26.9207574,
+   "longitude": -49.0740207,
+   "hand_m": 79.68,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1465_605",
+   "latitude": -26.9207574,
+   "longitude": -49.0726733,
+   "hand_m": 70.59,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1465_610",
+   "latitude": -26.9207574,
+   "longitude": -49.0713258,
+   "hand_m": 46.34,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1465_615",
+   "latitude": -26.9207574,
+   "longitude": -49.0699783,
+   "hand_m": 27.58,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1465_620",
+   "latitude": -26.9207574,
+   "longitude": -49.0686308,
+   "hand_m": 27.97,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1465_625",
+   "latitude": -26.9207574,
+   "longitude": -49.0672834,
+   "hand_m": 6.62,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1465_630",
+   "latitude": -26.9207574,
+   "longitude": -49.0659359,
+   "hand_m": 3.71,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1465_635",
+   "latitude": -26.9207574,
+   "longitude": -49.0645884,
+   "hand_m": 8.12,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1465_640",
+   "latitude": -26.9207574,
+   "longitude": -49.063241,
+   "hand_m": 14.32,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1465_645",
+   "latitude": -26.9207574,
+   "longitude": -49.0618935,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1465_650",
+   "latitude": -26.9207574,
+   "longitude": -49.060546,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1470_615",
+   "latitude": -26.9221048,
+   "longitude": -49.0699783,
+   "hand_m": 63.74,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1470_620",
+   "latitude": -26.9221048,
+   "longitude": -49.0686308,
+   "hand_m": 58.86,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1470_625",
+   "latitude": -26.9221048,
+   "longitude": -49.0672834,
+   "hand_m": 9.31,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1470_630",
+   "latitude": -26.9221048,
+   "longitude": -49.0659359,
+   "hand_m": 4.94,
+   "classe": "MEDIA",
+   "classe_id": 1,
+   "faixa_metros": "3-10",
+   "peso_risco": 0.6
+  },
+  {
+   "id": "HAND_1470_635",
+   "latitude": -26.9221048,
+   "longitude": -49.0645884,
+   "hand_m": 1.36,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1470_640",
+   "latitude": -26.9221048,
+   "longitude": -49.063241,
+   "hand_m": 1.36,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1470_645",
+   "latitude": -26.9221048,
+   "longitude": -49.0618935,
+   "hand_m": 13.84,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1470_650",
+   "latitude": -26.9221048,
+   "longitude": -49.060546,
+   "hand_m": 14.93,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1475_620",
+   "latitude": -26.9234523,
+   "longitude": -49.0686308,
+   "hand_m": 37.02,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1475_625",
+   "latitude": -26.9234523,
+   "longitude": -49.0672834,
+   "hand_m": 29.35,
+   "classe": "MUITO_BAIXA",
+   "classe_id": 3,
+   "faixa_metros": ">25",
+   "peso_risco": 0.05
+  },
+  {
+   "id": "HAND_1475_630",
+   "latitude": -26.9234523,
+   "longitude": -49.0659359,
+   "hand_m": 14.77,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1475_635",
+   "latitude": -26.9234523,
+   "longitude": -49.0645884,
+   "hand_m": 2.82,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1475_640",
+   "latitude": -26.9234523,
+   "longitude": -49.063241,
+   "hand_m": 2.07,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1475_645",
+   "latitude": -26.9234523,
+   "longitude": -49.0618935,
+   "hand_m": 0.27,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1475_650",
+   "latitude": -26.9234523,
+   "longitude": -49.060546,
+   "hand_m": 0.06,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1480_625",
+   "latitude": -26.9247998,
+   "longitude": -49.0672834,
+   "hand_m": 12.9,
+   "classe": "BAIXA",
+   "classe_id": 2,
+   "faixa_metros": "10-25",
+   "peso_risco": 0.25
+  },
+  {
+   "id": "HAND_1480_630",
+   "latitude": -26.9247998,
+   "longitude": -49.0659359,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1480_635",
+   "latitude": -26.9247998,
+   "longitude": -49.0645884,
+   "hand_m": 1.07,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  },
+  {
+   "id": "HAND_1480_640",
+   "latitude": -26.9247998,
+   "longitude": -49.063241,
+   "hand_m": 0.0,
+   "classe": "ALTA",
+   "classe_id": 0,
+   "faixa_metros": "0-3",
+   "peso_risco": 1.0
+  }
+ ]
+}

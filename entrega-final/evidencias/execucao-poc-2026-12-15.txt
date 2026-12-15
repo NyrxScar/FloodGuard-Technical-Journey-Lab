@@ -1,0 +1,76 @@
+# Execução: 2026-12-15T17:13:34-03:00 | Python 3.12.3 | cópia isolada da PoC
+$ python IOT/simulator.py
+=================================================================
+   AMERICAS TECHGUARD - SIMULADOR IOT
+=================================================================
+[1/5] Garantindo diretório de dados compartilhado: <poc-individual>/data
+[2/5] Gerando ciclos determinísticos de simulação...
+  ├─ Gerando Ciclo 1 (Cenário: NORMAL)...
+  │  └─ 3 estações simuladas com sucesso.
+  ├─ Gerando Ciclo 2 (Cenário: DEGRADACAO_LORA)...
+  │  └─ 3 estações simuladas com sucesso.
+  └─ Gerando Ciclo 3 (Cenário: INDISPONIBILIDADE_DUPLA)...
+     └─ 3 estações simuladas com sucesso.
+
+[3/5] Validando contratos telemétricos (9 payloads)...
+  ├─ [OK] Payload #01 | UUIDv4: 4594b087... | Estação: ATG_BLU_001 | Rede: connected
+  ├─ [OK] Payload #02 | UUIDv4: ae078cb7... | Estação: ATG_BLU_002 | Rede: connected
+  ├─ [OK] Payload #03 | UUIDv4: dbecc105... | Estação: ATG_BLU_003 | Rede: connected
+  ├─ [OK] Payload #04 | UUIDv4: 321c2927... | Estação: ATG_BLU_001 | Rede: fallback_active
+  ├─ [OK] Payload #05 | UUIDv4: 24d57024... | Estação: ATG_BLU_002 | Rede: debouncing
+  ├─ [OK] Payload #06 | UUIDv4: 173cb4cb... | Estação: ATG_BLU_003 | Rede: fallback_active
+  ├─ [OK] Payload #07 | UUIDv4: 0e31d3e1... | Estação: ATG_BLU_001 | Rede: unavailable
+  ├─ [OK] Payload #08 | UUIDv4: b7b4a582... | Estação: ATG_BLU_002 | Rede: unavailable
+  ├─ [OK] Payload #09 | UUIDv4: 42ee0d4f... | Estação: ATG_BLU_003 | Rede: unavailable
+  └─ Validação concluída: 100% dos payloads estão em conformidade com o contrato.
+
+[4/5] Analisando compactação estrutural (JSON payload)...
+  ├─ Tamanho JSON original: 445 bytes
+  ├─ Tamanho JSON compactado: 175 bytes
+  └─ Economia de estrutura estimada: 60.67%
+
+[5/5] Escrevendo arquivos de saída...
+  ├─ Arquivo JSON gerado: <poc-individual>/data/processed/telemetry_output.json
+  └─ Mapa Folium gerado: <poc-individual>/data/mapa_estacoes.html
+
+=================================================================
+   SIMULAÇÃO IOT CONCLUÍDA COM SUCESSO!
+=================================================================
+
+
+$ python IOT/risk_engine.py
+=================================================================
+   AMERICAS TECHGUARD - MOTOR DE RISCO (RISK ENGINE)
+=================================================================
+[1/4] Configurando diretório de dados: <poc-individual>/data
+[2/4] Carregando arquivo de telemetria: telemetry_output.json
+  └─ 9 mensagens de telemetria prontas para processamento.
+[3/4] Inicializando RiskEngine e construindo índice espacial UTM...
+  └─ [OK] 87791 pontos HAND projetados para UTM e indexados via KDTree a partir de hand_metrics.json.
+
+[4/4] Processando e avaliando risco das estações...
+  ├─ Registro #01 | Estação: ATG_BLU_001 | Água: 1.90m | Chuva: 2.5mm | HAND: 1.79m (Dist: 29.44m) | Rede: connected -> RISCO: [ALERTA]
+  ├─ Registro #02 | Estação: ATG_BLU_002 | Água: 1.90m | Chuva: 2.5mm | HAND: 8.12m (Dist: 94.85m) | Rede: connected -> RISCO: [ALERTA]
+  ├─ Registro #03 | Estação: ATG_BLU_003 | Água: 1.90m | Chuva: 2.5mm | HAND: 1.65m (Dist: 17.37m) | Rede: connected -> RISCO: [ALERTA]
+  ├─ Registro #04 | Estação: ATG_BLU_001 | Água: 2.30m | Chuva: 5.0mm | HAND: 1.79m (Dist: 29.44m) | Rede: fallback_active -> RISCO: [ALERTA]
+  ├─ Registro #05 | Estação: ATG_BLU_002 | Água: 2.30m | Chuva: 5.0mm | HAND: 8.12m (Dist: 94.85m) | Rede: debouncing -> RISCO: [ALERTA]
+  ├─ Registro #06 | Estação: ATG_BLU_003 | Água: 2.30m | Chuva: 5.0mm | HAND: 1.65m (Dist: 17.37m) | Rede: fallback_active -> RISCO: [ALERTA]
+  ├─ Registro #07 | Estação: ATG_BLU_001 | Água: 2.70m | Chuva: 7.5mm | HAND: 1.79m (Dist: 29.44m) | Rede: unavailable -> RISCO: [CRITICO]
+  ├─ Registro #08 | Estação: ATG_BLU_002 | Água: 2.70m | Chuva: 7.5mm | HAND: 8.12m (Dist: 94.85m) | Rede: unavailable -> RISCO: [CRITICO]
+  ├─ Registro #09 | Estação: ATG_BLU_003 | Água: 2.70m | Chuva: 7.5mm | HAND: 1.65m (Dist: 17.37m) | Rede: unavailable -> RISCO: [CRITICO]
+
+-----------------------------------------------------------------
+   RESUMO FINAL DE CLASSIFICAÇÃO DE RISCO
+-----------------------------------------------------------------
+  ├─ SEGURO:       0
+  ├─ ATENÇÃO:      0
+  ├─ ALERTA:       6
+  ├─ CRÍTICO:      3
+  └─ CONTINGÊNCIA: 0 registro(s) processados sem matriz HAND
+
+[SAÍDA] Telemetria enriquecida salva em: <poc-individual>/data/processed/telemetry_processed_with_risk.json
+
+=================================================================
+   AVALIAÇÃO DE RISCO CONCLUÍDA COM SUCESSO!
+=================================================================
+

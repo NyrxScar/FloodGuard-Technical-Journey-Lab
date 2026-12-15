@@ -1,0 +1,20 @@
+# Smoke test da API com servidor real — uvicorn :8765, sem PostGIS, SIMULATION_MODE padrão — 2026-12-15T17:14:40-03:00
+GET /health -> HTTP 200 | {"status":"ok","service":"FloodGuard API","mode":"simulation"}
+GET /api/geo/status -> HTTP 200 | {"module":"geo","status":"unavailable","postgis_available":false,"hand_zones_loaded":0,"source":"static_fallback","message":"PostGIS não re
+GET /api/geo/municipality/blumenau -> HTTP 503 | {"detail":"PostGIS indisponível neste ambiente. Use /api/geo/demo-map para o fallback estático da demo."}
+GET /api/geo/basins/blumenau -> HTTP 503 | {"detail":"PostGIS indisponível neste ambiente. Use /api/geo/demo-map para o fallback estático da demo."}
+GET /api/geo/hand-zones -> HTTP 503 | {"detail":"PostGIS indisponível neste ambiente. Use /api/geo/demo-map para o fallback estático da demo."}
+GET /api/geo/hand-zones/summary -> HTTP 503 | {"detail":"PostGIS indisponível neste ambiente. Use /api/geo/demo-map para o fallback estático da demo."}
+GET /api/geo/point-risk-context?lat=-26.9165&lon=-49.0715 -> HTTP 503 | {"detail":"PostGIS indisponível neste ambiente. Use /api/geo/demo-map para o fallback estático da demo."}
+GET /api/geo/demo-map -> HTTP 200 | {"status":"degraded","source":"static_fallback","boundary_available":true,"hand_zones_available":true,"stats":[{"class_id":0,"class_label":"
+GET /api/geo/demo-points -> HTTP 200 | {"source":"simulation","points":[{"id":"seguro","name":"Garcia","lat":-26.914,"lon":-49.077,"risk_level":"seguro","risk_score":0.1,"explanat
+GET /api/telemetry/status -> HTTP 200 | {"module":"telemetry","status":"active","source":"simulation"}
+GET /api/risk/status -> HTTP 200 | {"module":"risk","status":"active","note":"motor de risco explicável (F3) — HAND + chuva + nível d'água + tendência"}
+GET /api/alerts/status -> HTTP 200 | {"module":"alerts","status":"demo","source":"simulation","persistence":false,"message":"Alertas simulados, derivados dos 3 cenários fixos d
+GET /api/alerts/demo -> HTTP 200 | {"source":"simulation","alerts":[{"id":"seguro","title":"Evento simulado — Seguro","region":"Garcia","latitude":-26.914,"longitude":-49.07
+GET /api/shelters/status -> HTTP 200 | {"module":"shelters","status":"demo","source":"simulation","persistence":false,"message":"Abrigos simulados para demonstração — nomes ge
+GET /api/shelters/demo -> HTTP 200 | {"source":"simulation","shelters":[{"id":"sim-abrigo-centro","name":"Abrigo Municipal Simulado — Centro","region":"Centro","address":"Ende
+GET /api/scenarios/status -> HTTP 200 | {"module":"scenarios","status":"active","source":"simulation"}
+GET /api/scenarios/demo -> HTTP 200 | {"source":"simulation","scenarios":{"seguro":{"risk_level":"seguro","risk_score":0.1,"confidence":0.95,"spatial_context_available":true,"fac
+GET /api/alerts/demo/seguro -> HTTP 200
+POST /api/risk/evaluate -> gitude"],"msg":"Field required","input":{}},{"type":"missing","loc":["body","rainfall_mm"],"msg":"Field required","input":{}},{"type":"missing","loc":["body","water_level_m"],"msg":"Field required","input":{}}]} HTTP 422

@@ -1,0 +1,83 @@
+# Verificações automáticas do portfólio.
+# Criado na organização do portfólio (2026-12). Não publica nada: só testa.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio:
+    name: Estrutura, links e privacidade
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/verificar_portfolio.py
+
+  poc:
+    name: PoC individual (pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: entrega-final/poc-individual
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-testes.txt
+      - run: python -m pytest -v tests
+
+  educacional:
+    name: Exemplos educacionais
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: materiais-educacionais/exemplos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pytest
+      - run: python ndvi_sintetico.py
+      - run: python -m pytest -v
+
+  mvp-api:
+    name: MVP – API (pytest, sem PostGIS)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: continuidade-do-projeto/mvp-floodguard/services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -v
+
+  mvp-web:
+    name: MVP – Web (vitest + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: continuidade-do-projeto/mvp-floodguard/apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: continuidade-do-projeto/mvp-floodguard/apps/web/package-lock.json
+      - run: npm ci
+      - run: npx vitest run
+      - run: npm run build
