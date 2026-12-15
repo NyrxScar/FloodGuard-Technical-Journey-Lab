@@ -48,6 +48,7 @@ cd code
 WANDB_MODE=disabled python test.py --exp_config configs/lite.yaml \
     --timestamp 20260316_130418_443889 --device cpu
 ```
+Desde 2026-12, `--device` tem padrão `auto` (GPU se houver, senão CPU) e pode ser omitido.
 
 Resultado esperado: R² médio de **0,9890**, RMSE de **0,0156 m** e CSI de
 **0,9512**, em cerca de 20–60 s, a depender da CPU ([log de referência](../../fases/07-nowcasting-u-rnn/evidencias/reexecucao-inferencia-cpu-2026-12-15.txt)).
@@ -63,4 +64,5 @@ Use a [trilha](../README.md#método-a-trilha-de-10-passos) como roteiro:
 - Não há adaptação para Blumenau: faltariam DEM de alta resolução, impermeabilização e chuva de radar.
 - **Não está integrado à PoC nem ao MVP.**
 
-Próximo passo: [exercícios da Fase 7](../exercicios.md#fase-7-u-rnn).
+Próximo passo: [U-RNN do zero: memória, treino, inferência e métricas](08-u-rnn-do-zero.md) e
+[exercícios da Fase 7](../exercicios.md#fase-7-u-rnn).

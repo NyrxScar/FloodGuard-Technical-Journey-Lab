@@ -67,7 +67,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-testes.txt
 python IOT/simulator.py        # gera 9 payloads em data/input/ e um mapa HTML
 python IOT/risk_engine.py      # sem a matriz HAND: modo contingência
-python -m pytest -v tests      # 61 testes; a fixture tem 153 pontos HAND reais
+python -m pytest -v tests      # 63 testes (2026-12); a fixture tem 153 pontos HAND reais
 ```
 
 Leia, nesta ordem:
@@ -78,6 +78,22 @@ Leia, nesta ordem:
 ## Limitações para discutir
 - O nível de régua (`water_level_m`) é relativo ao zero de cada estação; 2,5 m não significa o mesmo em rios diferentes.
 - Os limiares não foram calibrados com eventos reais.
-- Os estados de rede são rótulos; não há failover real.
+- Os estados de rede são rótulos; não há failover real (veja o [protótipo didático](04-lora-meshtastic-e-mesh.md#laboratório-failover-simulado-2026-12)).
+
+### Laboratório: quanto o resultado depende dos pesos? (2026-12)
+O motor do **MVP** soma HAND, chuva, nível e tendência com pesos 0,45/0,30/0,20/0,05, sem
+calibração documentada. [`exemplos/sensibilidade_motor_risco.py`](../exemplos/sensibilidade_motor_risco.py)
+importa o `risk_rules.py` real e mede, numa grade de 588 cenários:
+- **casos-limite da soma compensatória**: um ponto de HAND ALTA, sem chuva e com rio a zero, já sai em
+  `atencao` (0,475); um ponto de HAND MUITO BAIXA, com chuva e nível no máximo, não passa de `alerta` (0,573);
+- **um peso por vez, ±20 %**: o HAND muda 7–8 % das classes, a chuva cerca de 6 %, o nível 4,3 % e a tendência 0,5–1,5 %;
+- **Monte Carlo (Dirichlet)**: com incerteza moderada nos pesos (HAND 0,45 ± 0,08), 12,7 % dos cenários mudam
+  de classe em média (p95: 25 %).
+
+```bash
+cd materiais-educacionais/exemplos && python sensibilidade_motor_risco.py
+```
+Discussão completa (perigo × exposição × vulnerabilidade, fontes de dados e validação):
+[modelagem-de-risco.md](../../docs/modelagem-de-risco.md).
 
 Próximo passo: [exercícios da Fase 8](../exercicios.md#fase-8-e-poc-json-e-motor-de-risco).

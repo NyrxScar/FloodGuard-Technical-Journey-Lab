@@ -52,4 +52,19 @@ Daí a ideia de **dois caminhos complementares** na arquitetura conceitual. Ver
 Não há hardware nem envio real em nenhuma unidade do acervo. Na PoC, os estados
 de rede são **rótulos simulados** ([R4](../../docs/revisao-tecnica.md#r4-failover-automático-lorawan--meshtastic-com-debounce-poc)).
 
+### Laboratório: failover simulado (2026-12)
+[`exemplos/failover_comunicacao.py`](../exemplos/failover_comunicacao.py) é um **protótipo didático em software**,
+sem rádio. Ele implementa os estados `connected → debouncing → fallback_active → unavailable`, com debounce
+(3 falhas seguidas para trocar), histerese (3 sondagens boas para voltar), fila *store-and-forward*,
+deduplicação por `message_id` e CRC-32. O desenho e o que falta para virar um sistema real estão em
+[comunicacao-failover.md](../../docs/comunicacao-failover.md).
+
+```bash
+cd materiais-educacionais/exemplos
+python failover_comunicacao.py          # cenário com queda, recuperação e quadro corrompido
+python -m pytest -q test_failover_comunicacao.py
+```
+Os testes provam a **lógica**. Não provam que o failover funciona em campo: isso exige rádios,
+medição de RSSI/SNR e ensaios de cobertura.
+
 Próximo passo: [exercícios da Fase 3](../exercicios.md#fase-3-lora-e-mesh).

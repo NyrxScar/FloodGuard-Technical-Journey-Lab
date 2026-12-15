@@ -32,12 +32,13 @@ Definições de termos estão no [glossário](../docs/glossario.md).
 | 5 | [Payload JSON e motor de risco](tutoriais/05-payload-json-e-motor-de-risco.md) | 08 / PoC | 3, 4 | **Sim**, offline (PoC) |
 | 6 | [U-RNN em CPU](tutoriais/06-u-rnn-em-cpu.md) | 07 | 2 | Sim, com dataset e pesos baixados |
 | 7 | [Do problema à arquitetura](tutoriais/07-do-problema-a-arquitetura.md) | 04 | todos | Não |
+| 8 | [U-RNN do zero: memória, treino, inferência e métricas](tutoriais/08-u-rnn-do-zero.md) | 07 | 6 | **Sim**: parte didática offline ([`convgru_didatico.py`](exemplos/convgru_didatico.py), torch CPU); treino real com o dataset |
 
 Por tema:
 - **Sensoriamento:** 0 → 1 → 2.
 - **Geoprocessamento e risco:** 3 → 5.
-- **IA:** 6.
-- **Comunicação:** 4 → 5.
+- **IA:** 6 → 8.
+- **Comunicação:** 4 (com o laboratório de failover) → 5 (com o de sensibilidade).
 - **Sistemas:** 7.
 
 ## Método: a trilha de 10 passos
@@ -64,5 +65,13 @@ novo. Ela é a espinha deste material:
 cd materiais-educacionais/exemplos
 pip install numpy pytest          # matplotlib só para --figura
 python ndvi_sintetico.py
-python -m pytest -q
+python -m pytest -q               # sem torch, os testes do ConvGRU são pulados
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # opcional
 ```
+
+| Exemplo | O que mostra | Testes |
+|---|---|---|
+| [`ndvi_sintetico.py`](exemplos/ndvi_sintetico.py) | NDVI e histogramas | 4 |
+| [`failover_comunicacao.py`](exemplos/failover_comunicacao.py) | Failover com debounce, histerese, fila, deduplicação e CRC (simulado) | 8 |
+| [`sensibilidade_motor_risco.py`](exemplos/sensibilidade_motor_risco.py) | Sensibilidade dos pesos do motor do MVP (importa o código real; requer a pasta `continuidade-do-projeto/`) | 3 |
+| [`convgru_didatico.py`](exemplos/convgru_didatico.py) | Por que a memória importa (ConvGRU × CNN, 5 sementes) | 3 (requer torch) |

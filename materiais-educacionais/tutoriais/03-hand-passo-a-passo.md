@@ -71,8 +71,17 @@ Para o Whitebox, −9999 é **terreno real, 10 km abaixo do mar**. Consequência
 medidas:
 
 - 34,6 % dos pixels "válidos" eram −9999;
-- 26.664 pixels receberam **HAND ≈ 0**, uma falsa classe ALTA nas bordas;
-- 3.710 pixels receberam HAND ≈ 10.000 m.
+- 26.664 pixels receberam **HAND ≈ 0** (falsa classe ALTA), **todos fora** do polígono da bacia;
+- 3.710 pixels de borda, dentro da bacia, receberam HAND ≈ 10.000 m.
+
+**Quanto isso muda o mapa?** Depende de recortar ou não. O mapa final da Fase 6
+recorta pelo polígono e por isso descarta os falsos HAND ≈ 0: a classe ALTA vai
+de 10,63 % para 10,61 % após a correção. Já quem usa a grade **sem recorte**
+(como o exportador de pontos da PoC) herda os 26.664 pixels falsos, e a classe
+ALTA salta para 11,6 %. O experimento completo, com figura, está em
+[fases/06-.../experimentos](../../fases/06-suscetibilidade-hand/experimentos/README.md).
+Lição extra: medir o impacto de um erro **no mesmo recorte** em que o resultado é
+usado. A primeira revisão deste portfólio errou exatamente nisso e foi retificada.
 
 **Correção** (é o que o script da PoC faz, em `gis/calculoHandInteiro.py`):
 ```python
@@ -95,6 +104,8 @@ Se o mínimo entre os "válidos" for −9999 ou −32768, há um NoData mal decl
 ## Lições
 1. **Valide a saída, não só a execução.** O notebook rodou sem erro e ainda assim produziu artefatos.
 2. Olhe as **bordas** do mapa. Artefatos de recorte quase sempre aparecem ali.
+   E não atribua ao artefato o que persiste depois da correção: as manchas a
+   nordeste e a leste de Blumenau continuam no HAND corrigido.
 3. Documente a correção sem apagar o resultado original. É assim que este portfólio trata o erro.
 
 Próximo passo: [exercícios da Fase 6](../exercicios.md#fase-6-hand).
