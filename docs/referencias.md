@@ -13,7 +13,7 @@ verificação de disponibilidade fica em `scripts/verificar_portfolio.py --exter
 | **Development of a smart sensing unit for LoRaWAN-based IoT flood monitoring and warning system in catchment areas.** *Internet of Things and Cyber-Physical Systems*, 2023. DOI: [10.1016/j.iotcps.2023.04.005](https://doi.org/10.1016/j.iotcps.2023.04.005) | 8, PoC |
 | **A Meshtastic-based LoRa Mesh System for Smart Campus Applications: From Solar-Powered Sensing to Containerized Data Management.** arXiv, 2026. [arxiv.org/abs/2605.20379](https://arxiv.org/abs/2605.20379) | 8, PoC |
 | ROUSE, J. W. et al. **Monitoring vegetation systems in the Great Plains with ERTS.** NASA, 1973 | 5 |
-| TUCKER, C. J. **Red and photographic infrared linear combinations for monitoring vegetation.** *Remote Sensing of Environment*, 8(2), 1979. DOI: [10.1016/0034-4257(79)90013-0](https://doi.org/10.1016/0034-4257(79)90013-0) | 5 |
+| TUCKER, C. J. **Red and photographic infrared linear combinations for monitoring vegetation.** *Remote Sensing of Environment*, 8(2), 1979. DOI: [10.1016/0034-4257(79)90013-0](https://doi.org/10.1016/0034-4257%2879%2990013-0) | 5 |
 | McFEETERS, S. K. **The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features.** *International Journal of Remote Sensing*, 17(7), 1996. DOI: [10.1080/01431169608948714](https://doi.org/10.1080/01431169608948714) | 2 (opcional) |
 
 ## Livros e referências nacionais (citados nas entregas)
@@ -34,14 +34,14 @@ verificação de disponibilidade fica em `scripts/verificar_portfolio.py --exter
 | [Copernicus Sentinel-2: documentação](https://sentiwiki.copernicus.eu/web/s2-mission) | 2, 5 |
 | [Google Earth Engine: guias](https://developers.google.com/earth-engine/guides) | 2, 5 |
 | [QGIS: documentação](https://docs.qgis.org/) | 2 |
-| [WhiteboxTools: hydrological analysis](https://www.whiteboxgeo.com/manual/wbt_book/available_tools/hydrological_analysis.html) | 6, PoC |
+| [WhiteboxTools: hydrological analysis](https://jblindsay.github.io/wbt_book/available_tools/hydrological_analysis.html) | 6, PoC |
 | [IBGE: malhas territoriais](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html) | 6 |
 | [ANA / SNIRH: metadados](https://metadados.snirh.gov.br/) | 6 |
 | [Microsoft Planetary Computer: Copernicus DEM GLO-30](https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30) | 6, PoC |
 | [Meshtastic: documentação](https://meshtastic.org/docs/) · [MQTT](https://meshtastic.org/docs/software/integrations/mqtt/) · [Telemetry module](https://meshtastic.org/docs/configuration/module/telemetry/) | 3, 8, PoC |
 | [The Things Network: LoRaWAN](https://www.thethingsnetwork.org/docs/lorawan/) | 3 |
 | [Cloudflare: what is mesh networking](https://www.cloudflare.com/learning/network-layer/what-is-mesh-networking/) | 3 |
-| [Embarcados: introdução ao LoRa](https://embarcados.com.br/lora-introducao/) | 3 |
+| [Embarcados: conheça a tecnologia LoRa e o protocolo LoRaWAN](https://embarcados.com.br/conheca-tecnologia-lora-e-o-protocolo-lorawan/) (substitui `embarcados.com.br/lora-introducao/`, que retornou 404 em 2026-12) | 3 |
 | [PyTorch: instalação](https://pytorch.org/get-started/locally/) | 7 |
 | [FastAPI](https://fastapi.tiangolo.com/) · [React](https://react.dev/) · [Leaflet](https://leafletjs.com/) · [PostGIS](https://postgis.net/documentation/) | MVP |
 
