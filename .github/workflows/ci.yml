@@ -49,7 +49,22 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy pytest
       - run: python ndvi_sintetico.py
-      - run: python -m pytest -v
+      - run: python -m pytest -v -rs   # sem torch, test_convgru_didatico é pulado
+
+  educacional-torch:
+    # Acrescentado em 2026-12 (etapa 2): roda os testes do ConvGRU didático com torch CPU.
+    name: Exemplos educacionais (ConvGRU, torch CPU)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: materiais-educacionais/exemplos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pytest torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: python -m pytest -v test_convgru_didatico.py
 
   mvp-api:
     name: MVP – API (pytest, sem PostGIS)
