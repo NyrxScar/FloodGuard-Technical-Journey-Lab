@@ -152,3 +152,41 @@ Executada em 2026-12-15, depois de toda a documentação.
 | Natureza das alterações | `diff` com os originais extraídos do backup | README do U-RNN: só acréscimos (0 linhas originais removidas). README da PoC: só a linha do caminho pessoal mudou, mais a nota acrescentada |
 | Estrutura, links internos, âncoras, tamanho e privacidade | `python scripts/verificar_portfolio.py` | **0 erros**. Os avisos se concentram em material preservado como recebido (links quebrados nos docs da equipe do MVP e nos tutoriais `zh/` ausentes do U-RNN upstream) e estão listados na saída do comando |
 | Simulação do CI em checkout limpo | Cópia apenas dos arquivos versionáveis e execução dos 5 jobs | Verificador OK; PoC 60 aprovados + 1 pulado (matriz HAND real não versionada); exemplos educacionais 4/4; API do MVP 85/85; web 50/50 + build |
+
+## 8. Etapa de aprimoramento (2026-12, segunda rodada)
+
+Trabalho feito na branch `feat/portfolio-organizacao-validacao`, **sem commit nem push** (aguardam autorização).
+Os originais continuam recuperáveis pelo commit `a23d1cb` (`git show a23d1cb:<caminho>`).
+
+### 8.1 TXT convertidos e mantidos
+| Arquivo | Decisão | Justificativa |
+|---|---|---|
+| `continuidade-do-projeto/link-demo-vercel.txt` | **Convertido** → `demo-publicada.md` (`git mv`, histórico preservado) | Era documentação (link + contexto), não dado |
+| `requirements*.txt` | Mantidos | Formato exigido pelo `pip` |
+| `*_train.txt` / `*_test.txt` do UrbanFlood24 e `eventos_*.txt` dos experimentos | Mantidos | São lidos pelo código como listas de eventos |
+| `evidencias/*.txt` | Mantidos | Logs brutos de execução: a evidência é o texto original |
+| `material-orientadores/*.txt` e `*.eml.txt` | Mantidos (locais, não versionados) | Originais de terceiros, já resumidos nos READMEs |
+| `_privado-local/anexo-iv…txt` | Mantido (privado, não versionado) | Contém dados pessoais |
+| `materiais-educacionais/exemplos/resultados/*.txt` | Criado como TXT | Saída bruta de experimento |
+
+### 8.2 Código entregue alterado (marcado com `[2026-12]`)
+Pedido explícito: corrigir a dependência rígida de CUDA. Os arquivos estão em `fases/07-nowcasting-u-rnn/repositorio-entregue/U-RNN/code/`:
+`ConvRNN.py`, `decoder.py`, `main.py`, `test.py`, `config.py`, `torch_utils.py` e `exp_record.py`.
+Regressão: as métricas de inferência ficaram idênticas. Detalhes em [experimentos da Fase 7](../fases/07-nowcasting-u-rnn/experimentos/README.md).
+
+### 8.3 Arquivos criados
+- **Fase 6:** `experimentos/` (README, `hand_correcao_nodata.py`, `figura_comparacao_hand.py`, `validacao-com-cheias-historicas.md`, `resultados-hand/*.json|png`).
+- **Fase 7:** `experimentos/` (README, `treino_urnn.py`, `baseline_analogo.py`, `resultados/02-…`, `04-…`, `05-…` e `baselines.json`; os checkpoints `.pth.tar` não são versionados).
+- **PoC:** `entrega-final/demonstracoes/diferencial_hand.py` e `poc-individual/tests/test_demonstracao_diferencial.py`.
+- **Educacional:** tutorial `08-u-rnn-do-zero.md`; exemplos `failover_comunicacao.py`, `sensibilidade_motor_risco.py` e `convgru_didatico.py`, com os testes e `resultados/convgru-didatico-AB-5sementes.txt`.
+- **docs:** `comunicacao-failover.md`, `modelagem-de-risco.md` e `relatorio-de-links.md`.
+- **Fora do Git** (`_privado-local/propostas-publicas-redigidas/`): versões redigidas, sem o e-mail, de 4 PDFs, para decisão da responsável.
+
+### 8.4 Arquivos modificados (documentação)
+READMEs da Fase 5, 6 e 7, de `continuidade-do-projeto/`, de `materiais-educacionais/` e da PoC (só acréscimos na nota de revisão);
+tutoriais 03–06 e `exercicios.md`; `docs/` (autoria, dados e licenças, referências, relatório de testes,
+reprodutibilidade e revisão técnica); a nota de atualização do MVP (criada pelo portfólio); `scripts/verificar_portfolio.py`
+(teste de links externos por categoria); `.github/workflows/ci.yml` (job `educacional-torch`).
+
+### 8.5 Arquivos removidos
+Nenhum. A única saída de arquivo foi o rename por `git mv` do item 8.1.
