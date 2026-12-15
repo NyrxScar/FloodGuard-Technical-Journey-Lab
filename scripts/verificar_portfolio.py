@@ -19,6 +19,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -245,31 +246,73 @@ def checar_privacidade(raiz: Path, versionaveis: list[str], rel: Relatorio) -> N
             rel.aviso(f"[privacidade] {arq}: e-mail: {e}")
 
 
-def checar_externos(externos: list[tuple[str, str]], rel: Relatorio) -> None:
-    vistos: dict[str, str | None] = {}
-    for arq, url in externos:
-        url = url.rstrip(".,;")
-        if url not in vistos:
-            vistos[url] = None
-            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "portfolio-link-check/1.0"})
-            try:
-                with urllib.request.urlopen(req, timeout=15) as r:
-                    if r.status >= 400:
-                        vistos[url] = f"HTTP {r.status}"
-            except urllib.error.HTTPError as e:
-                if e.code in (403, 405, 429):   # sites que recusam HEAD/robôs
-                    continue
-                vistos[url] = f"HTTP {e.code}"
-            except Exception as e:  # noqa: BLE001
-                vistos[url] = type(e).__name__
-        if vistos[url]:
-            rel.aviso(f"[externo] {arq}: {url} -> {vistos[url]}")
+LOGIN_HOSTS = ("accounts.google.com", "login.microsoftonline.com", "github.com/login",
+               "auth.", "/signin", "/login")
+
+
+def _testar_url(url: str) -> dict:
+    """HEAD; se recusado (403/405/429/501), repete com GET. Classifica o resultado.
+
+    Categorias: ok | redirecionado | exige_login | bloqueado_para_robos |
+    nao_encontrado | erro_http | falha_de_rede.
+    """
+    headers = {"User-Agent": "portfolio-link-check/1.1"}
+    ultimo: dict = {}
+    for metodo in ("HEAD", "GET"):
+        req = urllib.request.Request(url, method=metodo, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                final = r.geturl()
+                if any(h in final for h in LOGIN_HOSTS):
+                    return {"categoria": "exige_login", "status": r.status, "final": final, "metodo": metodo}
+                cat = "ok" if final.rstrip("/") == url.rstrip("/") else "redirecionado"
+                return {"categoria": cat, "status": r.status, "final": final, "metodo": metodo}
+        except urllib.error.HTTPError as e:
+            ultimo = {"status": e.code, "metodo": metodo}
+            if e.code in (403, 405, 429, 501) and metodo == "HEAD":
+                continue
+            if e.code in (401, 407):
+                return {"categoria": "exige_login", **ultimo}
+            if e.code in (404, 410):
+                return {"categoria": "nao_encontrado", **ultimo}
+            if e.code in (403, 429):
+                return {"categoria": "bloqueado_para_robos", **ultimo}
+            return {"categoria": "erro_http", **ultimo}
+        except Exception as e:  # noqa: BLE001
+            return {"categoria": "falha_de_rede", "erro": type(e).__name__, "metodo": metodo}
+    return {"categoria": "erro_http", **ultimo}
+
+
+def checar_externos(externos: list[tuple[str, str]], rel: Relatorio,
+                    saida_json: str | None = None) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    urls = sorted({u.rstrip(".,;)") for _, u in externos})
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        res = dict(zip(urls, ex.map(_testar_url, urls)))
+    onde: dict[str, list[str]] = {}
+    for arq, u in externos:
+        onde.setdefault(u.rstrip(".,;)"), []).append(arq)
+    for url, r in res.items():
+        if r["categoria"] not in ("ok", "redirecionado"):
+            rel.aviso(f"[externo:{r['categoria']}] {url} ({r.get('status', r.get('erro'))}) "
+                      f"em {sorted(set(onde[url]))[0]}" + (" e outros" if len(set(onde[url])) > 1 else ""))
+    if saida_json:
+        Path(saida_json).write_text(json.dumps(
+            {u: {**r, "arquivos": sorted(set(onde[u]))} for u, r in res.items()},
+            indent=2, ensure_ascii=False), encoding="utf-8")
+    cont: dict[str, int] = {}
+    for r in res.values():
+        cont[r["categoria"]] = cont.get(r["categoria"], 0) + 1
+    print("Links externos por categoria:", dict(sorted(cont.items())))
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verificador do portfólio")
     ap.add_argument("--externos", action="store_true", help="testar links http(s) (requer rede)")
     ap.add_argument("--raiz", default=str(Path(__file__).resolve().parents[1]))
+    ap.add_argument("--relatorio-links", metavar="ARQUIVO.json",
+                    help="com --externos, grava o resultado de cada link em JSON")
     args = ap.parse_args()
 
     raiz = Path(args.raiz).resolve()
@@ -281,7 +324,7 @@ def main() -> int:
     checar_tamanho(raiz, versionaveis, rel)
     checar_privacidade(raiz, versionaveis, rel)
     if args.externos:
-        checar_externos(externos, rel)
+        checar_externos(externos, rel, args.relatorio_links)
 
     total_mb = sum((raiz / a).stat().st_size for a in versionaveis) / 1_048_576
     print(f"Arquivos versionáveis: {len(versionaveis)} ({total_mb:.1f} MB)")
