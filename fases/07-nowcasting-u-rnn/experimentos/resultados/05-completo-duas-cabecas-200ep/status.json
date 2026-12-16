@@ -1,0 +1,9 @@
+{
+  "situacao": "concluido",
+  "epoca_inicial": 167,
+  "epocas_planejadas": 200,
+  "parametros": 3041586,
+  "ultima_epoca_concluida": 200,
+  "minutos_nesta_sessao": 20.52,
+  "melhor_val_RMSE_m": 0.01028036784835536
+}

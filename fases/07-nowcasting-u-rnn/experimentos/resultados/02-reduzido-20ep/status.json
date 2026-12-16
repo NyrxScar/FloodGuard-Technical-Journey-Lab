@@ -1,0 +1,9 @@
+{
+  "situacao": "interrompido por sinal SIGTERM",
+  "epoca_inicial": 0,
+  "epocas_planejadas": 20,
+  "parametros": 3041586,
+  "ultima_epoca_concluida": 13,
+  "minutos_nesta_sessao": 8.04,
+  "melhor_val_RMSE_m": 0.16045864488999687
+}

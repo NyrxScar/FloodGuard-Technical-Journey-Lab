@@ -1,0 +1,40 @@
+
+=== Condição A: chuva + chuva acumulada + relevo ===
+sem memória (CNN)      params= 15601  perda treino=1.50e-01->2.84e-04  TESTE: R2=0.897 RMSE=0.0202 CSI=0.814  (10s)
+com memória (ConvGRU)  params= 14337  perda treino=1.69e-01->3.27e-03  TESTE: R2=0.598 RMSE=0.0429 CSI=0.000  (11s)
+sem memória (CNN)      params= 15601  perda treino=9.19e-02->3.77e-04  TESTE: R2=0.870 RMSE=0.0231 CSI=0.809  (13s)
+com memória (ConvGRU)  params= 14337  perda treino=1.41e-01->8.22e-03  TESTE: R2=0.085 RMSE=0.0674 CSI=0.000  (14s)
+sem memória (CNN)      params= 15601  perda treino=9.94e-02->3.16e-04  TESTE: R2=0.905 RMSE=0.0198 CSI=0.756  (13s)
+com memória (ConvGRU)  params= 14337  perda treino=1.50e-01->8.54e-04  TESTE: R2=0.852 RMSE=0.0257 CSI=0.857  (14s)
+sem memória (CNN)      params= 15601  perda treino=1.00e-01->3.21e-04  TESTE: R2=0.889 RMSE=0.0212 CSI=0.830  (11s)
+com memória (ConvGRU)  params= 14337  perda treino=1.12e-01->1.77e-03  TESTE: R2=0.742 RMSE=0.0337 CSI=0.163  (12s)
+sem memória (CNN)      params= 15601  perda treino=1.25e-01->2.97e-04  TESTE: R2=0.907 RMSE=0.0195 CSI=0.761  (12s)
+com memória (ConvGRU)  params= 14337  perda treino=1.08e-01->1.14e-03  TESTE: R2=0.806 RMSE=0.0293 CSI=0.343  (12s)
+Resumo em 5 sementes (TESTE, média ± desvio):
+  sem memória (CNN)      R2    0.894 ± 0.013
+  sem memória (CNN)      RMSE  0.021 ± 0.001
+  sem memória (CNN)      CSI   0.794 ± 0.030
+  com memória (ConvGRU)  R2    0.617 ± 0.279
+  com memória (ConvGRU)  RMSE  0.040 ± 0.015
+  com memória (ConvGRU)  CSI   0.272 ± 0.318
+  ConvGRU com RMSE menor em 0 de 5 sementes
+
+=== Condição B: só chuva do instante + relevo ===
+sem memória (CNN)      params= 15601  perda treino=1.59e-01->9.53e-03  TESTE: R2=-0.162 RMSE=0.0756 CSI=0.203  (11s)
+com memória (ConvGRU)  params= 14337  perda treino=1.76e-01->8.33e-03  TESTE: R2=-0.102 RMSE=0.0737 CSI=0.000  (12s)
+sem memória (CNN)      params= 15601  perda treino=9.40e-02->9.50e-03  TESTE: R2=-0.157 RMSE=0.0755 CSI=0.037  (12s)
+com memória (ConvGRU)  params= 14337  perda treino=1.47e-01->5.36e-03  TESTE: R2=0.494 RMSE=0.0493 CSI=0.000  (14s)
+sem memória (CNN)      params= 15601  perda treino=9.80e-02->9.44e-03  TESTE: R2=-0.146 RMSE=0.0752 CSI=0.037  (13s)
+com memória (ConvGRU)  params= 14337  perda treino=1.54e-01->4.61e-03  TESTE: R2=0.524 RMSE=0.0463 CSI=0.000  (13s)
+sem memória (CNN)      params= 15601  perda treino=1.01e-01->9.53e-03  TESTE: R2=-0.149 RMSE=0.0752 CSI=0.104  (11s)
+com memória (ConvGRU)  params= 14337  perda treino=1.14e-01->5.32e-03  TESTE: R2=0.543 RMSE=0.0466 CSI=0.000  (12s)
+sem memória (CNN)      params= 15601  perda treino=1.30e-01->9.46e-03  TESTE: R2=-0.152 RMSE=0.0754 CSI=0.037  (12s)
+com memória (ConvGRU)  params= 14337  perda treino=1.11e-01->6.02e-03  TESTE: R2=0.453 RMSE=0.0519 CSI=0.000  (13s)
+Resumo em 5 sementes (TESTE, média ± desvio):
+  sem memória (CNN)      R2    -0.153 ± 0.006
+  sem memória (CNN)      RMSE  0.075 ± 0.000
+  sem memória (CNN)      CSI   0.084 ± 0.065
+  com memória (ConvGRU)  R2    0.383 ± 0.244
+  com memória (ConvGRU)  RMSE  0.054 ± 0.010
+  com memória (ConvGRU)  CSI   0.000 ± 0.000
+  ConvGRU com RMSE menor em 5 de 5 sementes

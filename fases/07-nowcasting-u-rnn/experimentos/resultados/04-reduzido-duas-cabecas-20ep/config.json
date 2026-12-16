@@ -1,0 +1,51 @@
+{
+  "data_root": "../repositorio-entregue/U-RNN/data/urbanflood24_lite",
+  "location": "location1",
+  "duration": 36,
+  "window_size": 36,
+  "seq_num": 9,
+  "train_event": true,
+  "all_seq_train": false,
+  "full_window_size": false,
+  "wind_random": true,
+  "prewarming": false,
+  "input_height": 128,
+  "input_width": 128,
+  "historical_nums": 3,
+  "flood_max": 5000.0,
+  "rain_max": 60.0,
+  "cumsum_rain_max": 250.0,
+  "flood_thres": 150.0,
+  "lr": 0.01,
+  "lr_min": 0.0001,
+  "schedule_name": "WarmUpCosineAnneal",
+  "warm_up_iter": 2,
+  "epochs": 20,
+  "loss_name": "FocalBCE_and_WMSE",
+  "reduction": "mean",
+  "cls_thred": 0.5,
+  "grad_clip": 1.0,
+  "seed": 42,
+  "eval_every": 5,
+  "max_minutes": 60.0,
+  "resume": false,
+  "modo": "duas-cabecas",
+  "train_events": [
+    "r500y_p0.4_d3h",
+    "r300y_p0.9_d3h",
+    "r100y_p0.6_d3h",
+    "r300y_p0.4_d3h",
+    "r200y_p0.3_d3h",
+    "r500y_p0.9_d3h"
+  ],
+  "val_events": [
+    "r100y_p0.7_d3h",
+    "r500y_p0.6_d3h"
+  ],
+  "test_events": [
+    "r100y_p0.5_d3h",
+    "r300y_p0.6_d3h",
+    "r200y_p0.5_d3h",
+    "r300y_p0.8_d3h"
+  ]
+}

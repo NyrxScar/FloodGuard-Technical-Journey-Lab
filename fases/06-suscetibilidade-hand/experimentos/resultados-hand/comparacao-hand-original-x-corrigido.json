@@ -1,0 +1,70 @@
+{
+  "dem": {
+    "pixels_-9999_no_recorte": 1168527,
+    "pixels_com_nodata_declarado_-32768": 0
+  },
+  "hand_original_entregue": {
+    "pixels_validos": 2013820,
+    "hand_min_m": 0.0,
+    "hand_max_m": 10648.0,
+    "pixels_hand_maior_1000m": 3294,
+    "classes": {
+      "ALTA (<=3 m)": {
+        "pixels": 214006,
+        "percentual": 10.63
+      },
+      "MEDIA (3-10 m)": {
+        "pixels": 130202,
+        "percentual": 6.47
+      },
+      "BAIXA (10-25 m)": {
+        "pixels": 214755,
+        "percentual": 10.66
+      },
+      "MUITO BAIXA (>25 m)": {
+        "pixels": 1454857,
+        "percentual": 72.24
+      }
+    }
+  },
+  "hand_corrigido": {
+    "pixels_validos": 2019537,
+    "hand_min_m": 0.0,
+    "hand_max_m": 849.0,
+    "pixels_hand_maior_1000m": 0,
+    "classes": {
+      "ALTA (<=3 m)": {
+        "pixels": 214336,
+        "percentual": 10.61
+      },
+      "MEDIA (3-10 m)": {
+        "pixels": 130463,
+        "percentual": 6.46
+      },
+      "BAIXA (10-25 m)": {
+        "pixels": 215344,
+        "percentual": 10.66
+      },
+      "MUITO BAIXA (>25 m)": {
+        "pixels": 1459394,
+        "percentual": 72.26
+      }
+    }
+  },
+  "comparacao": {
+    "pixels_validos_em_ambos": 2011205,
+    "pixels_que_mudaram_de_classe": 1723,
+    "percentual_que_mudou": 0.086,
+    "validos_so_no_original": 2615,
+    "validos_so_no_corrigido": 8332,
+    "transicoes": {
+      "MEDIA (3-10 m) -> ALTA (<=3 m)": 255,
+      "BAIXA (10-25 m) -> ALTA (<=3 m)": 44,
+      "BAIXA (10-25 m) -> MEDIA (3-10 m)": 361,
+      "MUITO BAIXA (>25 m) -> ALTA (<=3 m)": 101,
+      "MUITO BAIXA (>25 m) -> MEDIA (3-10 m)": 86,
+      "MUITO BAIXA (>25 m) -> BAIXA (10-25 m)": 876
+    }
+  },
+  "segundos_whitebox": 2.4
+}
