@@ -74,7 +74,7 @@ campo). **Nenhuma unidade está validada em campo.**
 
 - **PoC:** 63/63 testes (61 na 1ª rodada + 2 da demonstração do diferencial HAND); 9 payloads válidos; −60,67 % de bytes com a compactação.
 - **HAND (Fase 6):** reexecução gerou um `hand.tif` **idêntico** ao entregue e revelou um artefato de NoData, documentado e não ocultado. Na etapa 2026-12, o HAND foi **recalculado com o NoData corrigido**: dentro da área de estudo, só 0,086 % dos pixels mudam de classe ([experimentos](fases/06-suscetibilidade-hand/experimentos/README.md)).
-- **U-RNN (Fase 7):** inferência com os pesos dos autores reproduzida exatamente (R² médio 0,9890; CSI 0,9512), em CPU. Na etapa 2026-12: código portável CPU/GPU, **treino próprio em CPU**, linhas de base e uma duplicata treino/teste no dataset ([experimentos](fases/07-nowcasting-u-rnn/experimentos/README.md)).
+- **U-RNN (Fase 7):** inferência com os pesos dos autores reproduzida exatamente (R² médio 0,9890; CSI 0,9512), em CPU. Na etapa 2026-12: código portável CPU/GPU e **treino próprio de 200 épocas em CPU** (131 min). No teste, o RMSE foi de 0,0113 m, contra 0,0156 m dos pesos dos autores, com as ressalvas de uma localidade e poucos eventos. Também entraram linhas de base e a detecção de uma duplicata treino/teste no dataset ([experimentos](fases/07-nowcasting-u-rnn/experimentos/README.md)).
 - **MVP:** 85/85 (backend), 50/50 (frontend), build OK; PostGIS bloqueado por falta de Docker.
 
 - **Etapa 2026-12 (análises, não implementações no sistema):** [sensibilidade dos pesos do motor de risco](docs/modelagem-de-risco.md), [desenho e protótipo simulado do failover](docs/comunicacao-failover.md) (não integrado; sem rádio) e [verificação de links externos](docs/relatorio-de-links.md).
@@ -115,8 +115,8 @@ incubação do **Inova SENAI**, até a etapa final.
 ## Licença
 
 Os documentos e o código **de autoria de Nyrx** estão sob a [licença MIT](LICENSE).
-**Exceções:** o MVP (`continuidade-do-projeto/mvp-floodguard/`) é coletivo e ainda
-não tem licença definida; o código U-RNN é de Cao et al. (MIT, com a licença
+**Exceções:** o MVP (`continuidade-do-projeto/mvp-floodguard/`) é coletivo e está sob licença MIT,
+com titularidade da equipe ([LICENSE](continuidade-do-projeto/mvp-floodguard/LICENSE)); o código U-RNN é de Cao et al. (MIT, com a licença
 própria na pasta); a apostila UniMESH é do Prof. Lucas Lacerda (publicada com
 autorização); o relatório FEBRACE é de coautoria. Dados de terceiros seguem as
 licenças descritas em [dados-e-licencas.md](docs/dados-e-licencas.md).

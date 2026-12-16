@@ -50,7 +50,7 @@ jupyter notebook HAND_MAPA_BLUMENAU_Nyrx_RAPIDO.ipynb
 | Relatório FEBRACE 2024 | Nyrx O. A. Farias e Nicoly S. de Castro | **Inclusão autorizada pela coautora** (informada pela responsável) | Versionado em `complementares/febrace-bioplastico/` |
 | Enunciados, e-mails e feedbacks | Orientadores | Sem autorização de redistribuição | **Não versionados** (`material-orientadores/`); resumidos e citados com crédito |
 | Código-base HAND de Porto Alegre | Prof. Alex Salazar | Sem licença declarada | **Não versionado**; descrito na Fase 6 |
-| MVP FloodGuard | Equipe (ver [autoria](autoria-e-creditos.md)) | Sem arquivo de licença próprio | Versionado como registro do trabalho coletivo; **definir a licença com a equipe** |
+| MVP FloodGuard | Equipe (ver [autoria](autoria-e-creditos.md)) | **MIT** ([LICENSE](../continuidade-do-projeto/mvp-floodguard/LICENSE)), definida em 2026-12-16 | Versionado como registro do trabalho coletivo |
 
 ## 4. Revisão de privacidade (2026-12-15)
 

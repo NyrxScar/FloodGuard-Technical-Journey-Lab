@@ -55,5 +55,5 @@ mencionam o programa explicitamente.
 ## Autoria
 
 Trabalho coletivo. Ver [autoria-e-creditos.md](../docs/autoria-e-creditos.md#3-continuidade-do-projeto-mvp-floodguard-coletivo),
-que também registra as divergências entre as fontes. O MVP **não tem licença
-definida**, e essa decisão cabe à equipe.
+que também registra as divergências entre as fontes. O MVP está sob a **licença MIT**,
+com titularidade da equipe ([LICENSE](mvp-floodguard/LICENSE)).
