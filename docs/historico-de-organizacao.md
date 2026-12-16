@@ -155,7 +155,9 @@ Executada em 2026-12-15, depois de toda a documentação.
 
 ## 8. Etapa de aprimoramento (2026-12, segunda rodada)
 
-Trabalho feito na branch `feat/portfolio-organizacao-validacao`, **sem commit nem push** (aguardam autorização).
+Trabalho feito na branch `feat/portfolio-organizacao-validacao`. Os commits (16, de `3447ead` a `cd41e14`) e o push
+foram feitos **pela responsável** em 2026-12-15. As pastas `experimentos/` das Fases 6 e 7 e `materiais-educacionais/exemplos/resultados/`
+ficaram fora desses commits, assim como os resultados finais do treino (2026-12-16).
 Os originais continuam recuperáveis pelo commit `a23d1cb` (`git show a23d1cb:<caminho>`).
 
 ### 8.1 TXT convertidos e mantidos
@@ -176,7 +178,7 @@ Regressão: as métricas de inferência ficaram idênticas. Detalhes em [experim
 
 ### 8.3 Arquivos criados
 - **Fase 6:** `experimentos/` (README, `hand_correcao_nodata.py`, `figura_comparacao_hand.py`, `validacao-com-cheias-historicas.md`, `resultados-hand/*.json|png`).
-- **Fase 7:** `experimentos/` (README, `treino_urnn.py`, `baseline_analogo.py`, `resultados/02-…`, `04-…`, `05-…` e `baselines.json`; os checkpoints `.pth.tar` não são versionados).
+- **Fase 7:** `experimentos/` (README, `treino_urnn.py`, `baseline_analogo.py`, `curvas_treino.py`, `resultados/02-…`, `04-…`, `05-…`, `pretreinado-autores/` e `baselines.json`; os checkpoints `.pth.tar` não são versionados).
 - **PoC:** `entrega-final/demonstracoes/diferencial_hand.py` e `poc-individual/tests/test_demonstracao_diferencial.py`.
 - **Educacional:** tutorial `08-u-rnn-do-zero.md`; exemplos `failover_comunicacao.py`, `sensibilidade_motor_risco.py` e `convgru_didatico.py`, com os testes e `resultados/convgru-didatico-AB-5sementes.txt`.
 - **docs:** `comunicacao-failover.md`, `modelagem-de-risco.md` e `relatorio-de-links.md`.
@@ -190,3 +192,11 @@ reprodutibilidade e revisão técnica); a nota de atualização do MVP (criada p
 
 ### 8.5 Arquivos removidos
 Nenhum. A única saída de arquivo foi o rename por `git mv` do item 8.1.
+
+### 8.6 Correções no MVP e licença (2026-12-16)
+A pedido da responsável: licença **MIT** do MVP (`continuidade-do-projeto/mvp-floodguard/LICENSE`); mapa base trocado
+(CARTO passou a exigir chave → Esri, componente `DarkBasemap.tsx`); divisão do bundle em `vite.config.ts`; seções F6 e F7
+recriadas no README do MVP; caminho pessoal redigido em `docs/auditoria-demo-f6-2.md` (original em `_privado-local/`);
+verificador: código entre crases deixou de ser lido como link (falsos positivos em documentos da equipe).
+Detalhes em [NOTA-DE-ATUALIZACAO-2026-12.md](../continuidade-do-projeto/mvp-floodguard/docs/NOTA-DE-ATUALIZACAO-2026-12.md).
+

@@ -37,6 +37,9 @@ Ver [tutorial U-RNN em CPU](../../materiais-educacionais/tutoriais/06-u-rnn-em-c
 - **Treino em CPU** com divisão treino/validação/teste, checkpoints e retomada. Descoberto e contornado um
   defeito no treino original (cabeça `cls` sem gradiente; perda constante).
 - Linhas de base ("evento análogo" e "tudo seco") e uma **duplicata** treino/teste no UrbanFlood24 Lite.
+- **Treino de 200 épocas em CPU** (131 min): no teste, R² 0,9931, RMSE 0,0113 m e CSI 0,963. Sem o evento
+  duplicado: RMSE 0,0087 m, contra 0,0142 m dos pesos dos autores. São 3 eventos de uma localidade, com uma semente,
+  então isso não prova um modelo melhor em geral.
 - Resultados e limitações: [experimentos/README.md](experimentos/README.md). Treino e inferência são
   reportados separadamente; os números da tabela abaixo são de **inferência** com os pesos dos autores.
 

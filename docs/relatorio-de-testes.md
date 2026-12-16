@@ -40,7 +40,7 @@ caminhos locais substituídos por marcadores (`<poc-individual>`,
 | MVP: backend | `python -m pytest -v` em `services/api` | **85 passed**, 1 aviso de depreciação (httpx) | [pytest-backend](../continuidade-do-projeto/evidencias/pytest-backend-2026-12-15.txt) | Aprovado |
 | MVP: rotas reais | Smoke test com `uvicorn` e 20 chamadas HTTP | `/health` e as rotas de demo/status dão 200; rotas PostGIS dão **503 explícito**; `POST /api/risk/evaluate {}` dá 422 | [smoke-test-api](../continuidade-do-projeto/evidencias/smoke-test-api-2026-12-15.txt) | Aprovado com ressalvas: sem banco |
 | MVP: frontend | `npx vitest run` | **50 passed** (2 arquivos) | [vitest-e-build](../continuidade-do-projeto/evidencias/vitest-e-build-frontend-2026-12-15.txt) | Aprovado |
-| MVP: build | `npm run build` (`tsc -b && vite build`) | Build concluído; bundle JS de 518 kB (aviso acima de 500 kB) | vitest-e-build | Aprovado com ressalvas: falta *code splitting* |
+| MVP: build | `npm run build` (`tsc -b && vite build`) | Build concluído; bundle JS de 518 kB (aviso acima de 500 kB) | vitest-e-build | Aprovado com ressalvas: falta *code splitting*. **Resolvido em 2026-12-16** (bibliotecas separadas; maior arquivo de 217 kB, sem aviso) |
 | MVP: banco | `docker compose up` + migrations 001–003 | — | — | Bloqueado por dependência externa (sem acesso ao Docker) |
 | MVP: pipeline geo | Scripts de `services/geo` | — | — | Não executado: dependem do PostGIS e de dados locais |
 | MVP: notebook HAND (Colab) | — | — | — | Não executado: depende do Google Colab/Drive |
@@ -145,7 +145,9 @@ Os ambientes Python foram criados em venvs temporários. A compatibilidade com a
 | Fase 7: portabilidade | `test.py` com `--device` automático (cpu) depois das correções `[2026-12]` | Métricas idênticas (R² 0,9890, RMSE 0,0156, CSI 0,9512), 19 s, pico de RSS de 442 MB | Aprovado (regressão) |
 | Fase 7: treino (modo original) | `treino_urnn.py --modo original`, 20 épocas | Perda constante a partir da época 3; interrompido na 13 por SIGTERM (motivo registrado) | Reprovado: defeito do upstream ([R15](revisao-tecnica.md#r15-treino-original-do-u-rnn-não-aprende-cabeça-cls-sem-gradiente)) |
 | Fase 7: treino reduzido | `treino_urnn.py` (duas-cabeças), 20 épocas | Concluído em 15,7 min; validação na época 20: R² 0,850, RMSE 0,060 m, CSI 0,692 | Aprovado (só validação) |
-| Fase 7: treino completo | `treino_urnn.py`, 200 épocas | Ver [experimentos, § 4](../fases/07-nowcasting-u-rnn/experimentos/README.md#4-treino-completo-run-05) | Ver lá |
+| Fase 7: treino completo | `treino_urnn.py`, 200 épocas (retomado com `--resume` depois de uma suspensão do computador) | 130,9 min de treino; melhor checkpoint de validação na época 180 (RMSE 0,0103 m). **Teste** (uma vez): R² 0,9931, RMSE 0,0113 m, CSI 0,963; sem a duplicata, RMSE 0,0087 m ([experimentos, § 4](../fases/07-nowcasting-u-rnn/experimentos/README.md#4-treino-completo-run-05)) | Aprovado, com ressalvas: 3 eventos independentes, uma localidade, uma semente |
+| Fase 7: teste do run 04 | `--final-test` | R² 0,8599, RMSE 0,0572 m, CSI 0,700 | Executado |
+| Fase 7: pesos dos autores no mesmo harness | `--evaluate` | Teste: R² 0,9890, RMSE 0,0156 m, CSI 0,9512 (idêntico ao `test.py`) | Aprovado (consistência entre o harness e o `test.py`) |
 | Fase 7: GPU | — | — | Não executado: não há GPU compatível no equipamento |
 | Fase 7: linhas de base | `baseline_analogo.py` | Análogo: R² 0,9897; tudo seco: −0,0849 (teste) | Aprovado |
 | Fase 6: HAND corrigido | `hand_correcao_nodata.py` (−9999 → NoData, Whitebox) | Dentro do polígono, ALTA passa de 10,63 % para 10,61 %; 0,086 % dos pixels mudam de classe | Aprovado |
@@ -153,3 +155,4 @@ Os ambientes Python foram criados em venvs temporários. A compatibilidade com a
 | Failover (protótipo) | `test_failover_comunicacao.py` | 8 passed | Aprovado: **lógica simulada**, sem rádio |
 | Links externos | `verificar_portfolio.py --externos` | Ver [relatorio-de-links.md](relatorio-de-links.md) | Executado |
 | CI | `.github/workflows/ci.yml` (+ job `educacional-torch`) | Jobs simulados localmente em venvs limpos | **Não validada no GitHub Actions**: não houve push (exige autorização) |
+| MVP: correções de 2026-12-16 | `vitest` + `build` + captura do `/mapa` em Chrome headless (`vite preview` + API) | 50 passed; build sem aviso; o mapa base Esri, os nomes das cidades e as camadas HAND aparecem | Aprovado |

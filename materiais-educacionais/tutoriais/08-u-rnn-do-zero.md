@@ -181,10 +181,23 @@ só **validação**, 2 eventos:
 | 15 | 0,682 | 0,087 | 0,498 |
 | 20 | 0,850 | 0,060 | 0,692 |
 
-Leitura: o modelo aprende (sai muito acima do "tudo seco"), mas oscila e ainda está
-longe dos pesos dos autores, que treinaram por milhares de épocas em GPU. O resultado do treino
-mais longo e a avaliação no teste ficam no
-[README dos experimentos](../../fases/07-nowcasting-u-rnn/experimentos/README.md).
+Leitura: o modelo aprende (sai muito acima do "tudo seco"), mas oscila e ainda está longe
+dos pesos dos autores (a configuração Lite deles prevê 1000 épocas em GPU).
+
+**Com 200 épocas** (run 05, 131 min de CPU), o quadro muda. No **teste**, avaliado uma única vez:
+
+| Modelo | R² | RMSE (m) | CSI | Sem a duplicata: R² / RMSE / CSI |
+|---|---|---|---|---|
+| Run 04 (20 épocas) | 0,8599 | 0,0572 | 0,700 | 0,8525 / 0,0601 / 0,678 |
+| **Run 05 (200 épocas)** | **0,9931** | **0,0113** | **0,963** | **0,9968 / 0,0087 / 0,962** |
+| Pesos dos autores | 0,9890 | 0,0156 | 0,951 | 0,9917 / 0,0142 / 0,954 |
+| Evento análogo (linha de base) | 0,9897 | 0,0132 | 0,963 | 0,9862 / 0,0176 / 0,951 |
+
+Antes de comemorar, leia as ressalvas: são 3 eventos independentes de uma localidade, com uma semente, e os pesos
+dos autores podem ter sido treinados de outro jeito. Detalhes e curvas no
+[README dos experimentos](../../fases/07-nowcasting-u-rnn/experimentos/README.md#4-treino-completo-run-05).
+
+**Exercício extra:** por que o run 05 vai *pior* justamente no evento duplicado, enquanto o "evento análogo" acerta 100 % nele?
 
 ---
 
@@ -211,6 +224,6 @@ Mais exercícios: [exercícios da Fase 7](../exercicios.md#fase-7-u-rnn).
 ## Limitações honestas
 - Todos os eventos são **simulados**, de uma única localidade (`location1`), com 8 eventos
   de treino. A validação usa 2 eventos, e é ruidosa.
-- O treino em CPU deste repositório é **curto** perto do original e não substitui os pesos
-  dos autores. Ele demonstra o processo, não um modelo melhor.
+- O treino em CPU deste repositório (200 épocas) superou os pesos dos autores em 3 eventos de teste de uma
+  localidade, mas isso não prova um modelo melhor em geral (veja as ressalvas nos experimentos).
 - Nada aqui foi validado para Blumenau, e o U-RNN **não está integrado** à PoC nem ao MVP.
