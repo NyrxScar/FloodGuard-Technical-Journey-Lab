@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Período** | 20/06–04/07/2026 |
-| **Status** | **Executado**: reprodução de inferência em CPU com pesos pré-treinados (métricas **reproduzidas exatamente** em 2026-12-15). **Etapa 2026-12:** código portável CPU/GPU e **treino próprio em CPU** documentado em [`experimentos/`](experimentos/README.md). Sem adaptação ao Brasil |
+| **Status** | **Executado**: reprodução de inferência em CPU com pesos pré-treinados (métricas **reproduzidas exatamente** em 2026-12-15). **Etapa 2026-12:** código portável CPU/GPU e **treino próprio em CPU** documentado em [`experimentos/`](experimentos/README.md). O U-RNN não foi adaptado ao Brasil; para Blumenau há uma RNN separada de **nível do rio** com dados da ANA ([`experimentos/rnn-nivel-blumenau/`](experimentos/rnn-nivel-blumenau/README.md)) |
 | **Avaliação** | "Concluída dentro do esperado" (1 pt), com uma trilha de aprendizagem em 10 passos |
 | **Autoria** | Estudo, guia de execução e adaptações para CPU: Nyrx. Código, pesos e dataset: Cao et al. ([holmescao/U-RNN](https://github.com/holmescao/U-RNN), MIT) |
 | **Entrega** | [`repositorio-entregue/README.md`](repositorio-entregue/README.md) e [`repositorio-entregue/U-RNN/README.md`](repositorio-entregue/U-RNN/README.md) |

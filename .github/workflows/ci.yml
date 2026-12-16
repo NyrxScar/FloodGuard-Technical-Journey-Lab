@@ -66,6 +66,21 @@ jobs:
       - run: pip install numpy pytest torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - run: python -m pytest -v test_convgru_didatico.py
 
+  rnn-nivel-blumenau:
+    # Acrescentado em 2026-12-16: testes da RNN de nível (dados sintéticos; não baixa nada da ANA).
+    name: RNN de nível em Blumenau (pytest, torch CPU)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fases/07-nowcasting-u-rnn/experimentos/rnn-nivel-blumenau
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas pytest torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: python -m pytest -v test_rnn_nivel.py
+
   mvp-api:
     name: MVP – API (pytest, sem PostGIS)
     runs-on: ubuntu-latest

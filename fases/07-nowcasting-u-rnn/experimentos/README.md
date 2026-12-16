@@ -12,6 +12,7 @@ validação, teste e inferência são reportados **separadamente**.
 | [`curvas_treino.py`](curvas_treino.py) | Curvas de perda de treino e de métricas de validação (PNG) a partir do `history.csv` |
 | `resultados/<run>/` | `history.csv`, `ambiente.json`, `config.json`, `status.json`, `eventos_*.txt` (checkpoints `.pth.tar` não versionados) |
 | [`resultados/baselines.json`](resultados/baselines.json) | Métricas das linhas de base no teste |
+| [`rnn-nivel-blumenau/`](rnn-nivel-blumenau/README.md) | **Experimento separado (2026-12-16):** GRU que prevê o nível do Itajaí-Açu em Blumenau de 1 a 6 h à frente, com dados reais da ANA |
 
 ## 1. Hardware e dispositivo
 
