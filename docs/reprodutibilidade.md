@@ -59,7 +59,7 @@ O registro da reexecução está em
 
 | Componente | Linguagem | Dependências | Entradas | Comando | Resultado esperado | Situação | Limitações |
 |---|---|---|---|---|---|---|---|
-| `services/api` | Python (testado em 3.12) | `requirements-dev.txt` (FastAPI, pydantic, SQLAlchemy, psycopg, pytest, httpx) | `.env` opcional (ver `.env.example`) | `python -m pytest -v`; `uvicorn app.main:app --reload` | 85 testes aprovados; API em `:8000` | Testado (sem banco) | Rotas PostGIS respondem 503 sem banco |
+| `services/api` | Python (testado em 3.12) | `requirements-dev.txt` (FastAPI, pydantic, SQLAlchemy, psycopg, pytest, httpx) | `.env` opcional (ver `.env.example`) | `python -m pytest -v`; `uvicorn app.main:app --reload` | 106 testes aprovados (2026-12-16); API em `:8000` | Testado (sem banco) | Rotas PostGIS respondem 503 sem banco |
 | `apps/web` | TypeScript / React 19 | `package-lock.json` | `VITE_API_URL` opcional | `npm ci && npx vitest run && npm run build`; `npm run dev` | 50 testes; `dist/` | Testado e compilado | Bundle dividido em 2026-12-16 (maior arquivo de 217 kB) |
 | `db/` + `docker-compose.yml` | SQL / PostGIS | Docker | — | `docker compose up -d` | Banco com migrations 001–003 | Bloqueado por dependência externa | Docker sem permissão no ambiente de teste |
 | `services/geo/scripts/*.py` | Python | geopandas, rasterio, psycopg | Rasters HAND locais | Ver `services/geo/README.md` | GeoJSON para `apps/web/public/geo` e carga no PostGIS | Não executado | Depende de dados e do banco |

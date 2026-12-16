@@ -103,7 +103,7 @@ flowchart LR
 
 | Componente | Situação | Evidência |
 |---|---|---|
-| API (22 rotas), motor de risco, payload mesh simulado | **Implementado e testado** | 85/85 pytest; smoke test com servidor real |
+| API (22 rotas), motor de risco, payload mesh simulado | **Implementado e testado** | 106/106 pytest (2026-12-16); smoke test com servidor real |
 | Frontend (painel, mapa, alertas, telemetria, abrigos, SOS, operação, acesso) | **Implementado e testado** | 50/50 vitest; build de produção |
 | PostGIS | **Implementado, não validado** | Docker inacessível no ambiente de teste; as rotas respondem 503 por design |
 | Autenticação, persistência de alertas e abrigos | **Não implementado** | Documentação do MVP |

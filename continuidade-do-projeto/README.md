@@ -30,7 +30,7 @@ de produto "Nelumbo" apresentada à banca. Ver [arquitetura-geral, seção 5](..
 
 | Componente | Situação |
 |---|---|
-| Backend: 85 testes | **Aprovado** |
+| Backend: 106 testes (2026-12-16, motor v2; eram 85 em 2026-12-15) | **Aprovado** |
 | Frontend: 50 testes e build | **Aprovado** (aviso de tamanho de bundle) |
 | API com servidor real | **Aprovado com ressalvas** (sem banco, rotas PostGIS respondem 503 por design) |
 | PostGIS e migrations | **Bloqueado por dependência externa** (Docker) |

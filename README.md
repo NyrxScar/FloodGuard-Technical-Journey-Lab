@@ -47,10 +47,10 @@ coletiva. Linha do tempo detalhada em [docs/trajetoria.md](docs/trajetoria.md).
 | [04](fases/04-setup-tecnico/README.md) | Setup técnico integrado (artigo SBC) | Proposto |
 | [05](fases/05-ndvi/README.md) | NDVI e risco de inundação | Executado |
 | [06](fases/06-suscetibilidade-hand/README.md) | Suscetibilidade com HAND em Blumenau | Implementado; reexecutado |
-| [07](fases/07-nowcasting-u-rnn/README.md) | Nowcasting com U-RNN (CPU) | Executado; reexecutado; treino próprio em CPU (2026-12) |
+| [07](fases/07-nowcasting-u-rnn/README.md) | Nowcasting com U-RNN (CPU) | Executado; reexecutado; treino próprio em CPU (2026-12); RNN de nível do rio em Blumenau com dados da ANA |
 | [08](fases/08-integracao-lora-json/README.md) | LoRa/Meshtastic, JSON e alertas | Requisitos atendidos na PoC |
 | **[Entrega final](entrega-final/README.md)** | **PoC individual**: telemetria JSON + HAND + motor de risco explicável | **Implementado e testado** (63 testes) |
-| [Continuidade](continuidade-do-projeto/README.md) | MVP FloodGuard (equipe) e incubação Inova SENAI | Implementado e testado (85 + 50 testes) |
+| [Continuidade](continuidade-do-projeto/README.md) | MVP FloodGuard (equipe) e incubação Inova SENAI | Implementado e testado (106 + 50 testes) |
 | [Complementares](complementares/) | FEBRACE 2024 (bioplástico) e atividades de cultura | — |
 | [Materiais educacionais](materiais-educacionais/README.md) | Tutoriais, exercícios e desafios em 4 níveis | Escrito em 2026-12 |
 
@@ -75,7 +75,7 @@ campo). **Nenhuma unidade está validada em campo.**
 - **PoC:** 63/63 testes (61 na 1ª rodada + 2 da demonstração do diferencial HAND); 9 payloads válidos; −60,67 % de bytes com a compactação.
 - **HAND (Fase 6):** reexecução gerou um `hand.tif` **idêntico** ao entregue e revelou um artefato de NoData, documentado e não ocultado. Na etapa 2026-12, o HAND foi **recalculado com o NoData corrigido**: dentro da área de estudo, só 0,086 % dos pixels mudam de classe ([experimentos](fases/06-suscetibilidade-hand/experimentos/README.md)).
 - **U-RNN (Fase 7):** inferência com os pesos dos autores reproduzida exatamente (R² médio 0,9890; CSI 0,9512), em CPU. Na etapa 2026-12: código portável CPU/GPU e **treino próprio de 200 épocas em CPU** (131 min). No teste, o RMSE foi de 0,0113 m, contra 0,0156 m dos pesos dos autores, com as ressalvas de uma localidade e poucos eventos. Também entraram linhas de base e a detecção de uma duplicata treino/teste no dataset ([experimentos](fases/07-nowcasting-u-rnn/experimentos/README.md)).
-- **MVP:** 85/85 (backend), 50/50 (frontend), build OK; PostGIS bloqueado por falta de Docker.
+- **MVP:** 106/106 (backend, motor de risco v2 em 2026-12-16), 50/50 (frontend), build OK; PostGIS bloqueado por falta de Docker.
 
 - **Etapa 2026-12 (análises, não implementações no sistema):** [sensibilidade dos pesos do motor de risco](docs/modelagem-de-risco.md), [desenho e protótipo simulado do failover](docs/comunicacao-failover.md) (não integrado; sem rádio) e [verificação de links externos](docs/relatorio-de-links.md).
 

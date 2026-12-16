@@ -200,3 +200,19 @@ recriadas no README do MVP; caminho pessoal redigido em `docs/auditoria-demo-f6-
 verificador: código entre crases deixou de ser lido como link (falsos positivos em documentos da equipe).
 Detalhes em [NOTA-DE-ATUALIZACAO-2026-12.md](../continuidade-do-projeto/mvp-floodguard/docs/NOTA-DE-ATUALIZACAO-2026-12.md).
 
+
+### 8.7 Motor de risco v2 do MVP (2026-12-16)
+A pedido da responsável, o motor do MVP passou à **v2**: o pior entre chuva e nível dispara a classe, o HAND ajusta em no
+máximo um nível (só nos extremos) e o nível do rio é normalizado pelas cotas oficiais do AlertaBlu (Defesa Civil de
+Blumenau). A v1 continua no código (`legacy_weighted_score`, `legacy_water_level_factor`) e documentada como histórico.
+Arquivos: `services/api/app/engine/risk_rules.py`, `risk_engine.py`, `risk_explanation.py`, `README.md` do engine,
+`tests/test_risk_engine_v2.py` (novo), `docs/motor-de-risco.md`, `docs/limitacoes.md`, `apps/web/src/pages/Sobre.tsx`
+(no MVP); no portfólio, `docs/modelagem-de-risco.md` (situação e §6.1), `docs/revisao-tecnica.md` (R22) e
+`materiais-educacionais/exemplos/sensibilidade_motor_risco.py` (parte 4 em unidades físicas) e o teste dele.
+A v2 **não foi validada** com eventos observados.
+
+### 8.8 RNN de nível do rio em Blumenau (2026-12-16)
+A pedido da responsável, criada `fases/07-nowcasting-u-rnn/experimentos/rnn-nivel-blumenau/`: uma GRU que prevê o nível do
+Itajaí-Açu em Blumenau de 1 a 6 h à frente, com dados reais da telemetria da ANA (2013–2022, 4 estações), linhas de base e
+divisões cronológicas fixadas antes do treino. Os dados brutos da ANA não são versionados. Também criados: o job
+`rnn-nivel-blumenau` na CI e uma linha no inventário de `docs/dados-e-licencas.md`; links nos READMEs da fase 7.

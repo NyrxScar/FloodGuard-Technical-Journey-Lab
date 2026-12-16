@@ -99,7 +99,7 @@ Validado. Os critérios estão no [README raiz](../README.md#legenda-de-status).
 | 07 | **Executado** (reprodução de inferência) | Métricas reproduzidas exatamente em 2026-12-15 |
 | 08 | **Proposto** (enunciado) | Os requisitos foram atendidos depois, na PoC |
 | PoC | **Implementado e testado** | 61 testes automatizados (63 após a etapa 2026-12); execução ponta a ponta |
-| MVP | **Implementado e testado** (coletivo) | 85 testes de backend + 50 de frontend + build + smoke test da API |
+| MVP | **Implementado e testado** (coletivo) | 106 testes de backend (85 até 2026-12-15; motor v2 em 2026-12-16) + 50 de frontend + build + smoke test da API |
 | Qualquer unidade | **Não validado** | Nenhum teste de campo, com hardware ou com a Defesa Civil |
 
 ## 5. Lacunas que permanecem
