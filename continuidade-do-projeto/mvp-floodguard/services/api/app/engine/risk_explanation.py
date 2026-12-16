@@ -47,6 +47,7 @@ def build_explanation(
     trend_factor: float,
     spatial_context_available: bool,
     hand_class_label: str | None = None,
+    hand_shift: int = 0,
 ) -> str:
     parts: list[str] = []
 
@@ -58,6 +59,17 @@ def build_explanation(
     factors_text = f"{', '.join(parts[:-1])} e {parts[-1]}" if len(parts) > 1 else parts[0]
 
     sentence = f"A região apresenta {factors_text}, resultando em risco {risk_level}."
+
+    if hand_shift > 0:
+        sentence += (
+            " A suscetibilidade alta do terreno elevou a classe em um nível em relação "
+            "ao perigo medido pela chuva e pelo nível d'água."
+        )
+    elif hand_shift < 0:
+        sentence += (
+            " A suscetibilidade muito baixa do terreno reduziu a classe em um nível em "
+            "relação ao perigo medido pela chuva e pelo nível d'água."
+        )
 
     if not spatial_context_available:
         sentence += (

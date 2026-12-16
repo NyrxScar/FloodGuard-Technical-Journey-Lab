@@ -2,8 +2,11 @@
 
 Motor de risco explicável do FloodGuard, implementado na F3.
 
-**Status: implementado.** Fórmula própria e simplificada (0.45 HAND + 0.30
-chuva + 0.20 nível d'água + 0.05 tendência) — não é um port do motor
+**Status: implementado (v2, 2026-12).** Regra não compensatória: o pior entre
+chuva e nível dispara a classe, e o HAND a ajusta em no máximo um nível, só nos
+extremos (ver [docs/motor-de-risco.md](../../../../docs/motor-de-risco.md#motor-v2-2026-12-gatilho-de-perigo--modulação-pelo-hand)).
+A v1 (0.45 HAND + 0.30 chuva + 0.20 nível d'água + 0.05 tendência) ficou em
+`risk_rules.legacy_weighted_score`, só para comparação. Não é um port do motor
 NDVI/NDBI/Tc do `techguard-sentinela`, mas herda dele o padrão de fusão
 espacial + risco explicável, sob acordo de equipe (João Benvenutti, Nyrx
 Oliveira, Pedro Zanette — ver
@@ -18,7 +21,7 @@ Fórmula, fatores, fallback, exemplos e limitações:
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `risk_rules.py` | Pesos, referências de normalização, limiares de classificação, ações recomendadas — funções puras, sem I/O |
+| `risk_rules.py` | Regra v2 (`combine`), referências de normalização, limiares, ações recomendadas e a v1 legada — funções puras, sem I/O |
 | `risk_engine.py` | Orquestra: resolve contexto espacial, calcula fatores e score, monta a resposta |
 | `risk_explanation.py` | Justificativa textual a partir dos fatores |
 | `spatial_context.py` | Contexto HAND mockado (sem banco) — as 4 classes reais de Blumenau + lookup por região |

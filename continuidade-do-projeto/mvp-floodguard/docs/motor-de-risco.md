@@ -28,7 +28,52 @@ A classificação final em 4 níveis, a referência de chuva (150 mm) e o
 payload UniMesh/LoRa simulado vêm do `americas_techguard_final_poc`
 (autoria de Pedro Zanette).
 
-## Fórmula
+## Motor v2 (2026-12): gatilho de perigo + modulação pelo HAND
+
+> Atualização de 2026-12-16. A **fórmula da seção seguinte é a v1**, mantida como
+> histórico e disponível em `risk_rules.legacy_weighted_score` para comparação.
+
+**Por que mudou.** A soma ponderada é *compensatória*: um fator alto cobre a
+ausência dos outros. Na v1, HAND alto num dia seco, com o rio a zero, já dava
+`atencao` (score 0,475), e o pior evento possível em terreno alto nunca passava de
+`alerta`. Os pesos (0,45/0,30/0,20/0,05) não tinham calibração, e uma incerteza
+moderada neles mudava a classe de cerca de 13 % dos cenários (análise de
+sensibilidade no portfólio: `docs/modelagem-de-risco.md`).
+
+**Regra v2 (sem pesos novos):**
+
+| Passo | O que faz |
+|---|---|
+| 1. Perigo dinâmico | `perigo = max(rainfall_factor, water_level_factor)`. O **pior** indicador decide, sem diluição. A classe sai dos mesmos limiares da v1 (0,25 / 0,50 / 0,75) |
+| 2. Modulação pelo HAND | No máximo **um nível**, só nos extremos: suscetibilidade **alta** (peso ≥ 0,75) sobe `atencao → alerta` e `alerta → critico`; **muito baixa** (peso ≤ 0,15) desce `alerta → atencao`. `seguro` nunca sobe (dia seco não gera alerta) e `critico` nunca desce (evento extremo ultrapassa a proteção do terreno) |
+| 3. Tendência | Não muda a classe (duas leituras são ruidosas). Entra na explicação e em 25 % da posição do score **dentro** da faixa da classe |
+
+O `risk_score` continua entre 0 e 1 e é **coerente com a classe**
+(`classify_risk(score) == risk_level`, testado numa grade de 1.200 combinações).
+Quando o HAND muda a classe, a explicação diz isso.
+
+**Nível do rio pelas cotas oficiais.** O `water_level_factor` deixou de ser
+`nível / 3,0 m` (com 3 m já saturando em crítico). Agora interpola, por partes,
+as cotas da Defesa Civil de Blumenau (AlertaBlu, régua do Itajaí-Açu): 0–3 m
+normalidade, 3–4 m observação, 4–6 m atenção, 6–8 m alerta, acima de 8 m alerta
+máximo. Os pontos são 0 m → 0; 3 m → 0,25; 6 m → 0,50; 8 m → 0,75; 10 m → 1,0, de
+modo que < 3 m dá `seguro`, 3–6 m `atencao`, 6–8 m `alerta` e ≥ 8 m `critico`
+(antes do HAND). A função antiga ficou como `legacy_water_level_factor`.
+Fontes: `defesacivil.blumenau.sc.gov.br/c/meteorologia/legenda_nivel_rio` e
+`/static/data/nivel_oficial.json` (consultados em 2026-12-16). Essas cotas valem
+para a régua de Blumenau; outros municípios precisariam das suas.
+
+**Lacuna na chuva.** O critério de chuva do AlertaBlu usa intensidades em 15 min,
+30 min, 1 h e 2 h (mais "chuva contínua com acumulado > 50 mm"), que não se
+convertem diretamente na chuva acumulada usada pelo MVP. A referência de 150 mm
+foi mantida e continua sem calibração.
+
+**Continua demonstrativo.** A referência de chuva (150 mm) e os limiares não
+foram calibrados com eventos observados. A modulação de um nível é
+uma **matriz qualitativa** explícita, não uma estimativa. Testes:
+`services/api/tests/test_risk_engine_v2.py`.
+
+## Fórmula (v1, histórico)
 
 ```
 score = 0.45 * hand_risk_weight
@@ -217,9 +262,10 @@ sem texto de mensagem: **o protocolo não mudou** nesta revisão.
 
 ## Limitações
 
-Ver [limitacoes.md](limitacoes.md). Resumo: pesos e referências de
-normalização (150 mm de chuva, 3,0 m de nível d'água) são valores
-demonstrativos de PoC, não calibrados com dados reais de campo. O motor não
+Ver [limitacoes.md](limitacoes.md). Resumo: na v2, o nível segue as cotas
+oficiais do AlertaBlu (régua de Blumenau), mas a referência de chuva (150 mm),
+os limiares e a modulação pelo HAND são valores demonstrativos, não calibrados
+com dados reais de campo. (Na v1, a referência de nível era 3,0 m.) O motor não
 substitui a análise da Defesa Civil.
 
 ## Próximos passos

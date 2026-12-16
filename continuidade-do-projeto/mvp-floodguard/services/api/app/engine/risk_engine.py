@@ -11,10 +11,13 @@ de equipe — ver docs/autoria-licenca.md). A fórmula implementada aqui é uma
 versão simplificada e própria da F3 (4 fatores, pesos fixos), não uma cópia
 do motor NDVI/NDBI/Tc original do sentinela.
 
-IMPORTANTE (PoC, não operacional):
-    score = 0.45*hand_weight + 0.30*rainfall_factor + 0.20*water_level_factor + 0.05*trend_factor
+IMPORTANTE (PoC, não operacional) — motor v2 (2026-12), não compensatório:
+    perigo = max(rainfall_factor, water_level_factor)   -> dispara a classe
+    HAND   = modula no máximo um nível, só nos extremos  -> ver risk_rules
+    tendência = só posição dentro da faixa e explicação
+A v1 (soma 0.45/0.30/0.20/0.05) ficou em risk_rules.legacy_weighted_score.
 
-Pesos e referências de normalização são demonstrativos — não calibrados com
+Referências de normalização e limiares são demonstrativos — não calibrados com
 dados reais de campo. Não substitui a análise da Defesa Civil. Ver
 docs/motor-de-risco.md e docs/limitacoes.md.
 """
@@ -66,29 +69,14 @@ def evaluate(request: RiskEvaluationRequest) -> RiskEvaluationResponse:
     water_level = risk_rules.water_level_factor(request.water_level_m)
     trend = risk_rules.trend_factor(request.water_level_m, request.previous_water_level_m)
 
+    score, risk_level, hand_shift = risk_rules.combine(
+        hand_weight if spatial_context_available else None, rainfall, water_level, trend
+    )
     if spatial_context_available:
-        score = (
-            risk_rules.WEIGHT_HAND * hand_weight
-            + risk_rules.WEIGHT_RAINFALL * rainfall
-            + risk_rules.WEIGHT_WATER_LEVEL * water_level
-            + risk_rules.WEIGHT_TREND * trend
-        )
         confidence = risk_rules.CONFIDENCE_WITH_SPATIAL_CONTEXT
     else:
-        # Fallback: sem HAND, redistribui o peso do HAND proporcionalmente
-        # entre chuva/nível d'água/tendência (mantém a soma dos pesos em 1.0
-        # e a mesma prioridade relativa entre os três fatores restantes).
-        remaining_weight = risk_rules.WEIGHT_RAINFALL + risk_rules.WEIGHT_WATER_LEVEL + risk_rules.WEIGHT_TREND
-        score = (
-            (risk_rules.WEIGHT_RAINFALL / remaining_weight) * rainfall
-            + (risk_rules.WEIGHT_WATER_LEVEL / remaining_weight) * water_level
-            + (risk_rules.WEIGHT_TREND / remaining_weight) * trend
-        )
         hand_weight = 0.0
         confidence = risk_rules.CONFIDENCE_FALLBACK
-
-    score = risk_rules.clamp(score)
-    risk_level = risk_rules.classify_risk(score)
 
     explanation = build_explanation(
         risk_level=risk_level,
@@ -98,6 +86,7 @@ def evaluate(request: RiskEvaluationRequest) -> RiskEvaluationResponse:
         trend_factor=trend,
         spatial_context_available=spatial_context_available,
         hand_class_label=hand_class_label,
+        hand_shift=hand_shift,
     )
 
     return RiskEvaluationResponse(

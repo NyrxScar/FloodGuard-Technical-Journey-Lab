@@ -196,5 +196,5 @@ Situações possíveis:
 
 ## R22. Pesos do motor de risco do MVP sem fundamentação
 - **Problema:** os pesos 0,45/0,30/0,20/0,05 não têm calibração documentada. A soma compensatória gera `atencao` só por suscetibilidade (HAND ALTA, sem chuva).
-- **Ação:** análise de sensibilidade (OAT e Monte Carlo) e proposta metodológica em [modelagem-de-risco.md](modelagem-de-risco.md). **Nenhuma metodologia nova foi implementada** no MVP.
-- **Situação:** Documentado (decisão da equipe pendente).
+- **Ação:** análise de sensibilidade (OAT e Monte Carlo) e proposta metodológica em [modelagem-de-risco.md](modelagem-de-risco.md). Em 2026-12-16, a pedido da autora, o MVP ganhou o **motor v2**: o pior entre chuva e nível dispara a classe, o HAND ajusta no máximo um nível e o nível usa as cotas oficiais do AlertaBlu. A v1 continua disponível (`legacy_weighted_score`) para comparação.
+- **Situação:** Parcialmente resolvido. O efeito compensatório foi eliminado; a referência de chuva e os limiares seguem sem calibração com eventos reais.

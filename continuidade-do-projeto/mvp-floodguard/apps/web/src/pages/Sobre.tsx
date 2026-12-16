@@ -145,7 +145,8 @@ export function Sobre() {
         <Section id="motor" title="5. Motor de risco">
           <p className={P}>
             O motor combina <strong className={STRONG}>HAND, chuva acumulada, nível d'água e
-            tendência</strong> numa fórmula transparente e auditável. Toda avaliação vem com
+            tendência</strong> numa regra transparente e auditável: o pior entre chuva e nível
+            d'água dispara a classe, e o HAND a ajusta em no máximo um nível. Toda avaliação vem com
             decomposição por fator, justificativa textual e ação operacional recomendada — o
             operador vê de onde o score veio, não só o número.
           </p>

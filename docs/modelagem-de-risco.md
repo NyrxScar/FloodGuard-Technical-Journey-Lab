@@ -1,9 +1,16 @@
 # Modelagem de risco: perigo, exposição e vulnerabilidade
 
-> **Situação: proposta metodológica, não implementada.** Este documento examina
-> os motores existentes (PoC e MVP), mede uma fragilidade deles e propõe como
-> evoluir. Nenhum peso novo é sugerido: sem eventos observados, qualquer número
-> seria tão arbitrário quanto os atuais.
+> **Situação (atualizada em 2026-12-16):** a parte "gatilho de perigo +
+> modulação qualitativa pelo HAND" desta proposta **foi implementada no MVP como
+> motor v2** (`continuidade-do-projeto/mvp-floodguard/docs/motor-de-risco.md`),
+> com o nível do rio nas cotas oficiais do AlertaBlu. O restante (exposição,
+> vulnerabilidade, calibração com eventos) continua como proposta. Nenhum peso
+> novo foi criado: sem eventos observados, qualquer número seria tão arbitrário
+> quanto os atuais. A v2 **não foi validada** contra eventos reais.
+>
+> Texto original da situação: "proposta metodológica, não implementada. Este
+> documento examina os motores existentes (PoC e MVP), mede uma fragilidade deles
+> e propõe como evoluir."
 
 ## 1. Os conceitos
 
@@ -117,6 +124,27 @@ calibrar os limiares no mesmo evento usado para avaliá-los.
   e por isso fica para depois da validação do perigo.
 - **Validação com usuários:** a Defesa Civil precisa entender **por que** cada
   alerta foi dado. Explicabilidade é requisito, não acessório.
+
+### 6.1 Motor v2 implementado: o que a sensibilidade mostra (2026-12-16)
+
+Parte 4 de `materiais-educacionais/exemplos/sensibilidade_motor_risco.py`, numa
+grade física de 924 cenários (chuva 0–150 mm, nível 0–10 m, 4 classes HAND, 3
+tendências):
+
+| | v1 (soma ponderada) | v2 (gatilho + HAND) |
+|---|---|---|
+| HAND ALTA, seco, rio a zero | atencao | **seguro** |
+| HAND MUITO BAIXA, extremo | alerta | **critico** |
+| Distribuição (seguro/atencao/alerta/critico) | 57 / 334 / 360 / 173 | 72 / 174 / 168 / 510 |
+| Mudança de classe, referência de chuva ±20 % | 10,2 % / 10,3 % | 7,8 % / 13,6 % |
+| Mudança de classe, cotas de nível ±20 % | 1,9 % / 2,4 % | 7,8 % / 18,2 % |
+
+54,3 % dos cenários mudam de classe entre as versões. Leitura honesta: a v2
+corrige os dois casos-limite, mas é **mais conservadora** (mais `critico`, porque
+o pior indicador não é diluído) e mais sensível às referências de nível, já que o
+nível agora decide sozinho. A grade é uniforme, não a distribuição real de
+Blumenau: a maior parte do tempo o rio fica abaixo de 3 m e sem chuva forte.
+A validação com eventos observados continua pendente.
 
 ## 7. Limitações deste documento
 

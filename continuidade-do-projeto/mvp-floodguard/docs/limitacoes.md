@@ -26,10 +26,12 @@ documentação pública.
 
 6. **Motor de risco não validado operacionalmente.** A regra de cálculo de
    risco (F3, `services/api/app/engine/risk_engine.py`) é transparente e
-   auditável — pesos fixos, fatores explicáveis, justificativa textual —
-   mas é uma Prova de Conceito: os pesos (0.45/0.30/0.20/0.05) e as
-   referências de normalização (150 mm de chuva, 3,0 m de nível d'água) são
-   valores demonstrativos, **não calibrados com dados reais de campo nem
+   auditável — fatores explicáveis, regra explícita, justificativa textual —
+   mas é uma Prova de Conceito. Na v2 (2026-12), o pior entre chuva e nível
+   dispara a classe e o HAND a ajusta em no máximo um nível; o nível segue as
+   cotas oficiais do AlertaBlu (régua de Blumenau). Já a referência de chuva
+   (150 mm), os limiares e a modulação pelo HAND são valores demonstrativos
+   (na v1, os pesos 0.45/0.30/0.20/0.05 e a referência de 3,0 m também eram), **não calibrados com dados reais de campo nem
    validados contra eventos históricos de inundação**. A `confidence`
    retornada pelo motor também é demonstrativa, não uma medida estatística.
    Não deve ser usada isoladamente para decisão real de proteção civil —

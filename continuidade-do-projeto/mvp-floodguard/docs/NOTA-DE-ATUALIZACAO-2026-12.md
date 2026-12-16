@@ -30,3 +30,12 @@ Pendente para a equipe: a **demo publicada na Vercel** só recebe a correção d
 reconstruída a partir deste código. Os termos de uso dos tiles da Esri para uso público/comercial
 também devem ser conferidos.
 
+
+## Motor de risco v2 (2026-12-16, a pedido da responsável)
+
+- A soma ponderada (v1) foi trocada por um **gatilho de perigo** (o pior entre chuva e nível decide a classe) com
+  **modulação pelo HAND** de no máximo um nível. HAND alto num dia seco deixou de gerar `atencao`; um evento extremo
+  em terreno alto passou a ser `critico`.
+- O nível do rio agora segue as **cotas oficiais do AlertaBlu** (3 / 6 / 8 m); antes, 3,0 m já saturava em crítico.
+- A v1 continua disponível para comparação. Detalhes e limitações em [motor-de-risco.md](motor-de-risco.md).
+- Testes: `services/api/tests/test_risk_engine_v2.py`. Os testes anteriores continuam passando (106 no total).

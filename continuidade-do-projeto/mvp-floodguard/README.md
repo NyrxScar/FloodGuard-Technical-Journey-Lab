@@ -25,7 +25,7 @@ inundações em Blumenau/SC. É continuidade **coletiva e posterior** à bolsa (
 
 | Verificação | Resultado | Evidência |
 |---|---|---|
-| Testes do backend (pytest) | **85/85** | [log](../evidencias/pytest-backend-2026-12-15.txt) |
+| Testes do backend (pytest) | **85/85**; **106/106** em 2026-12-16, com o motor de risco v2 | [log 12-15](../evidencias/pytest-backend-2026-12-15.txt) · [log 12-16](../evidencias/pytest-backend-2026-12-16.txt) |
 | Testes do frontend (vitest) | **50/50** | [log](../evidencias/vitest-e-build-frontend-2026-12-15.txt) |
 | Build de produção | OK. O aviso de bundle de 518 kB foi resolvido em 2026-12-16 (maior arquivo de 217 kB) | Idem |
 | API com servidor real | 22 rotas no OpenAPI; rotas de demo e status respondem 200; rotas PostGIS respondem 503 explícito sem banco | [smoke test](../evidencias/smoke-test-api-2026-12-15.txt) |
