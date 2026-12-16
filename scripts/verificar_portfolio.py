@@ -131,7 +131,14 @@ def sem_blocos_de_codigo(texto: str) -> str:
             dentro = not dentro
             linhas.append("")
             continue
-        linhas.append("" if dentro else re.sub(r"`[^`]*`", lambda m: m.group(0) if "](" not in m.group(0) else "", linha))
+        if dentro:
+            linhas.append("")
+        elif re.match(r"^\s{0,3}#{1,6}\s", linha):
+            # Títulos mantêm o código inline: a âncora do GitHub inclui esse texto.
+            linhas.append(linha)
+        else:
+            # Código inline nunca é link (ex.: `href="/painel"` citado num relatório).
+            linhas.append(re.sub(r"`[^`]*`", "", linha))
     return "\n".join(linhas)
 
 
