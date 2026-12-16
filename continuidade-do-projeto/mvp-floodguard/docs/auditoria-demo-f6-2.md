@@ -14,7 +14,7 @@
 
 | Item | Valor |
 |---|---|
-| Diretório | `/home/pedro/Documentos/Faculdade/Outros/Tech Guard/FloodGuard` |
+| Diretório | `<pasta-local-do-autor>/FloodGuard` (caminho pessoal redigido em 2026-12-16) |
 | Branch | `feat/f6-demo-excellence` |
 | HEAD | `3c0013b feat(web): connect dashboard to risk engine API` |
 | Working tree | 44 arquivos modificados/não rastreados (F6.0/F6.1 ainda não commitados) |

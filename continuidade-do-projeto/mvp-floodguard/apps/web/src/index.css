@@ -236,3 +236,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Basemap Esri World Dark Gray (ver components/DarkBasemap.tsx): escurecido
+   para combinar com o shell navy e preservar o contraste das camadas HAND. */
+.basemap-dark {
+  filter: brightness(0.6) contrast(1.1) saturate(0.9);
+}

@@ -1,7 +1,7 @@
 # Nota de atualização (2026-12): portfólio, não equipe
 
-Esta nota foi acrescentada na organização do portfólio (e ampliada na etapa de aprimoramento de 2026-12). **Nenhum documento da
-equipe nesta pasta foi alterado.** Ela registra as diferenças entre o que os
+Esta nota foi acrescentada na organização do portfólio (e ampliada na etapa de aprimoramento de 2026-12). Até 2026-12-15, **nenhum documento da
+equipe nesta pasta foi alterado** (a exceção de 2026-12-16, um caminho pessoal redigido, está na seção abaixo). Ela registra as diferenças entre o que os
 documentos dizem e o que foi verificado por execução em 2026-12-15.
 
 | Documento | Afirmação | Verificado | Evidência |
@@ -15,3 +15,18 @@ documentos dizem e o que foi verificado por execução em 2026-12-15.
 | Vários | Links para READMEs e arquivos de outros repositórios da equipe | Fora do acervo. Os links ficam quebrados nesta cópia | — |
 
 Cabe à equipe atualizar os próprios documentos, se quiser.
+
+## Correções no MVP (2026-12-16, a pedido da responsável)
+
+| O que estava quebrado | Correção | Verificação |
+|---|---|---|
+| **Mapa base:** o CARTO `dark_all` passou a exigir chave de API e devolvia a imagem "API KEY REQUIRED" em `/mapa` e nos minimapas (também na demo publicada) | Novo componente `apps/web/src/components/DarkBasemap.tsx`, compartilhado, com o Esri World Dark Gray (base + camada de nomes), sem chave; classe `.basemap-dark` em `index.css` para escurecer; `maxNativeZoom` 16 | Captura do build de produção (`vite preview`) com o mapa, os nomes das cidades e a atribuição da Esri; 50/50 testes do frontend |
+| **Build:** bundle único de 518 kB (aviso do Vite acima de 500 kB) | `vite.config.ts`: bibliotecas separadas em `vendor-react`, `vendor-mapa` e `vendor` | Sem aviso; o maior arquivo tem 217 kB |
+| **Licença:** inexistente | `LICENSE` MIT, com titularidade da equipe (definida pela responsável) | — |
+| **Links para `README.md#f6…` e `#f7…`** (seções de um README original ausente) | Seções "F6" e "F7" recriadas no `README.md` desta pasta, a partir das descrições da própria equipe | Verificador: 0 âncoras quebradas no MVP |
+| **Caminho pessoal** (pasta local de um integrante, com o nome de usuário) em `auditoria-demo-f6-2.md` | Substituído por `<pasta-local-do-autor>`; original guardado fora do Git (`_privado-local/`) | Verificador: 0 avisos de privacidade no MVP |
+
+Pendente para a equipe: a **demo publicada na Vercel** só recebe a correção do mapa quando for
+reconstruída a partir deste código. Os termos de uso dos tiles da Esri para uso público/comercial
+também devem ser conferidos.
+

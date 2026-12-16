@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import L from "leaflet";
-import { GeoJSON, MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from "react-leaflet";
+import { GeoJSON, MapContainer, Marker, Popup, ZoomControl, useMap } from "react-leaflet";
 import type { GeoJsonObject } from "geojson";
 import {
   fetchDemoAlerts,
@@ -26,6 +26,7 @@ import { MapLegend } from "../components/MapLegend";
 import { MapAlertRail } from "../components/MapAlertRail";
 import { ErrorState } from "../components/ErrorState";
 import { AlertMapPopup } from "../components/AlertMapPopup";
+import { DarkBasemap } from "../components/DarkBasemap";
 
 const BLUMENAU_CENTER: [number, number] = [-26.9194, -49.0661];
 
@@ -195,14 +196,9 @@ export function RiskMap() {
           zoomControl={false}
           style={{ height: "100%", width: "100%", background: "#081726" }}
         >
-          {/* Basemap escuro (CARTO dark_all): o tile padrão do OSM é claro e,
-              dentro do shell navy, roubava toda a atenção das camadas HAND —
-              as cores de risco perdiam contraste sobre ruas brancas. Mesma
-              biblioteca, só troca de URL de tile. */}
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-          />
+          {/* Basemap escuro compartilhado (ver DarkBasemap: troca do CARTO, que
+              passou a exigir chave, pelo Esri World Dark Gray). */}
+          <DarkBasemap />
 
           {/* Zoom movido pro canto inferior direito: no topo-esquerdo ele
               ficava embaixo do painel de título do HUD. */}

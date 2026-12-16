@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import L from "leaflet";
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, Marker, Popup, useMap } from "react-leaflet";
+import { DarkBasemap } from "./DarkBasemap";
 
 /**
  * Mapa pequeno e reaproveitável (painel, formulário SOS, aba de abrigos).
@@ -54,10 +55,7 @@ export function MiniMap({
         scrollWheelZoom={scrollWheelZoom}
         style={{ height: "100%", width: "100%", background: "#081726" }}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        />
+        <DarkBasemap />
         {recenterOnCenterChange && <Recenter center={center} zoom={zoom} />}
         {markers.map((marker) => (
           <Marker

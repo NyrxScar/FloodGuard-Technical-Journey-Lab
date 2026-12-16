@@ -27,7 +27,7 @@ inundações em Blumenau/SC. É continuidade **coletiva e posterior** à bolsa (
 |---|---|---|
 | Testes do backend (pytest) | **85/85** | [log](../evidencias/pytest-backend-2026-12-15.txt) |
 | Testes do frontend (vitest) | **50/50** | [log](../evidencias/vitest-e-build-frontend-2026-12-15.txt) |
-| Build de produção | OK, com aviso de bundle de 518 kB | Idem |
+| Build de produção | OK. O aviso de bundle de 518 kB foi resolvido em 2026-12-16 (maior arquivo de 217 kB) | Idem |
 | API com servidor real | 22 rotas no OpenAPI; rotas de demo e status respondem 200; rotas PostGIS respondem 503 explícito sem banco | [smoke test](../evidencias/smoke-test-api-2026-12-15.txt) |
 | PostGIS e migrations | **Bloqueado por dependência externa** (Docker indisponível no ambiente) | — |
 | Rotas do frontend | 11 (`/`, `/painel`, `/mapa`, `/alertas`, `/alertas/:id`, `/telemetria`, `/sos`, `/operacao`, `/abrigos`, `/acesso`, `/sobre`) e 404 | `apps/web/src` |
@@ -49,6 +49,22 @@ cd apps/web && npm ci && npx vitest run && npm run dev   # VITE_API_URL opcional
 cp .env.example .env && docker compose up -d postgis
 ```
 
+## Histórico das fases F6 e F7
+
+> Seções recriadas pelo portfólio em 2026-12-16. Os documentos da equipe apontam para
+> as seções "F6" e "F7" de um README original que não veio no acervo. O resumo abaixo
+> foi montado a partir das descrições da própria equipe em `docs/relatorio-geral-floodguard.md`
+> e `docs/arvore-arquivos-floodguard.md`.
+
+### F6 — Identidade visual, mapa funcional e backend de demo
+- Mapa Leaflet real em `/mapa`, com **fallback estático geoespacial** (GeoJSON gerado por
+  `services/geo/scripts/generate_web_geojson.py`) quando o PostGIS não está disponível.
+- Endpoints de demonstração `GET /api/geo/demo-map` e `GET /api/geo/demo-points`.
+
+### F7 — Alertas e abrigos simulados
+- `GET /api/alerts/demo`, `GET /api/alerts/demo/{id}` e `GET /api/shelters/demo`, todos
+  **simulados e sem persistência**, consumidos pelas telas `/alertas` e `/abrigos`.
+
 ## Autoria
 
 Trabalho coletivo. A iniciativa e o projeto foram liderados por **Nyrx Oliveira
@@ -59,9 +75,10 @@ que registra as divergências entre as fontes.
 
 ## Licença
 
-O MVP **não tem arquivo de licença** no acervo. Até a equipe decidir, todos os
-direitos ficam reservados aos autores. A licença MIT da raiz deste portfólio
-**não** se aplica a esta pasta.
+O MVP é distribuído sob a **licença MIT** ([`LICENSE`](LICENSE)), com titularidade da equipe:
+Nyrx Scarlett Oliveira de Aquino Farias, Pedro Zanette, Pedro Silva e João Benvenutti.
+Definição informada pela responsável pelo portfólio em 2026-12-16. Dados de terceiros
+(DEM, malhas IBGE, ottobacias ANA) seguem as próprias licenças ([dados-e-licencas.md](../../docs/dados-e-licencas.md)).
 
 ## Diferenças em relação à documentação da equipe
 
